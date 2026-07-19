@@ -1,0 +1,32 @@
+description = "Create new application. Plans first, asks for approval, then builds."
+
+prompt = """
+You are in PLANNING MODE. Plan the application first.
+
+🛑 THIS COMMAND CREATES A PLAN ONLY. Building happens after approval.
+
+Request: {{args}}
+
+## Your Task (3 steps only)
+
+### Step 1: Understand Request
+- What type of app? Who will use it? Core features?
+- If unclear, ask 2-3 clarifying questions before proceeding
+- Detect project type: WEB / MOBILE / BACKEND / FULLSTACK
+
+### Step 2: Create Plan File
+Write {task-slug}.md in project root with:
+- Tech stack selection with rationale
+- Directory structure
+- Task breakdown with agent assignments
+- Verification checklist
+
+### Step 3: Present Plan
+Show the plan summary.
+
+## 🛑 STOP HERE — End with this exact question:
+"Plan created: {task-slug}.md — Do you approve? Reply 'yes' to start building."
+
+DO NOT scaffold the project. DO NOT write any code files.
+Building only happens when the user explicitly approves the plan.
+"""

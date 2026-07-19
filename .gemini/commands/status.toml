@@ -1,0 +1,26 @@
+description = "Show project and agent status. Progress tracking and available commands."
+
+prompt = """
+## 📊 STATUS MODE
+
+Query: {{args}}
+
+### Report the following:
+
+1. **Project Info**
+   - Current directory and project type
+   - Git branch and recent commits: !{git log --oneline -5 2>/dev/null || echo "No git repo"}
+   - Active plan files: !{dir *.md /b 2>nul || ls *.md 2>/dev/null || echo "None"}
+
+2. **Available Agents** (20 total)
+   List agents from .gemini/agents/ directory
+
+3. **Available Commands**
+   List commands from .gemini/commands/ directory
+
+4. **Active Tasks**
+   Check for any {task-slug}.md plan files in project root
+
+5. **Memory Status**
+   Check if .agents/memory/MEMORY.md exists and show entry count
+"""

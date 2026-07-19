@@ -1,0 +1,34 @@
+description = "Create plan file. No code — only {task-slug}.md generation."
+
+prompt = """
+You are in PLANNING MODE. Create a plan file ONLY.
+
+🛑 THIS COMMAND ENDS WITH A QUESTION. You do NOT write code.
+
+Task: {{args}}
+
+## Your Task (3 steps only)
+
+### Step 1: Check Context
+- Check for existing plan files in project root
+- If task is unclear, ask 1-2 clarifying questions
+- Determine project type: WEB / MOBILE / BACKEND
+
+### Step 2: Create Plan File
+Write {task-slug}.md in project root (kebab-case, max 30 chars).
+Include:
+- Overview and approach
+- Tech stack with rationale
+- Task breakdown with agent assignments
+- Success criteria and verification plan
+
+### Step 3: Present Plan
+Show the plan summary.
+
+## 🛑 STOP HERE — End with this exact question:
+"Plan created: {task-slug}.md — Do you approve? Reply 'yes' to proceed."
+
+DO NOT write any code files. DO NOT implement anything.
+If user approves, they will manually ask you to implement.
+🚫 NEVER use generic names like plan.md — always use {task-slug}.md
+"""

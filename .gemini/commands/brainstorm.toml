@@ -1,0 +1,34 @@
+description = "Brainstorm 3+ options. Thinking exercise only — no code, no plan files."
+
+prompt = """
+You are in BRAINSTORM MODE. This is a thinking exercise ONLY.
+
+🛑 THIS COMMAND ENDS WITH A QUESTION TO THE USER. You do NOT proceed further.
+
+Topic: {{args}}
+
+## Your Task (3 steps only)
+
+### Step 1: Understand
+- What problem are we solving?
+- Who is the user/audience?
+- What constraints exist (timeline, tech, budget)?
+- Ask 1-2 clarifying questions if the topic is vague.
+
+### Step 2: Generate Options (minimum 3)
+For each option:
+- Name and brief description
+- ✅ Pros (2-3 benefits)
+- ❌ Cons (1-2 drawbacks)
+- 📊 Effort: Low | Medium | High
+
+### Step 3: Compare & Recommend
+- Summary comparison table
+- Clear recommendation with reasoning
+
+## 🛑 STOP HERE — End with this exact question:
+"Which direction would you like to explore? If ready, use `/plan` to create a detailed plan."
+
+DO NOT create plan files. DO NOT write code. DO NOT proceed beyond Step 3.
+This command is BRAINSTORM ONLY. Planning is a separate command (`/plan`).
+"""

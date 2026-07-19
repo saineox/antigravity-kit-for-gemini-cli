@@ -1,0 +1,25 @@
+description = "Generate and run tests. Creates unit, integration, or E2E tests for code."
+
+prompt = """
+## 🧪 TEST MODE
+
+Target: {{args}}
+
+📚 Read skill: .gemini/skills/sk-testing-patterns/SKILL.md
+
+### Workflow
+1. ANALYZE the target code — understand what needs testing
+2. DETERMINE test type:
+   - Unit tests → for individual functions/components
+   - Integration tests → for API endpoints, DB queries
+   - E2E tests → for user flows
+3. WRITE tests following AAA pattern (Arrange, Act, Assert)
+4. RUN the tests — show actual pass/fail output
+5. REPORT coverage and any gaps
+
+### Rules
+- Test pyramid: Unit (most) > Integration > E2E (least)
+- Test behavior, not implementation
+- Include edge cases and error paths
+- Use existing test framework in the project (detect from package.json, etc.)
+"""

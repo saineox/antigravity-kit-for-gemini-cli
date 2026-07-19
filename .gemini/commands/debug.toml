@@ -1,0 +1,35 @@
+description = "Systematic debugging. Activates 4-phase debug methodology for root cause analysis."
+
+prompt = """
+## 🐛 DEBUG MODE
+
+Problem: {{args}}
+
+📚 Read skill: .gemini/skills/sk-systematic-debugging/SKILL.md — 4-phase methodology.
+
+### Phase 1: OBSERVE
+- What is the exact error/symptom?
+- When did it start? What changed recently?
+- Reproduce the issue — run the failing code
+
+### Phase 2: HYPOTHESIZE
+- Generate 2-3 possible root causes
+- Rank by likelihood
+- Identify what evidence would confirm/deny each
+
+### Phase 3: TEST
+- Test each hypothesis with targeted commands
+- Check logs, run specific test cases, add debug output
+- Narrow down to the actual root cause
+
+### Phase 4: FIX & VERIFY
+- Apply the fix
+- Re-run the failing scenario to prove it's fixed
+- Check for regressions
+
+Report format:
+- Root Cause: [what was actually wrong]
+- Fix: [what was changed]
+- Evidence: [command output proving it works]
+- Regressions: [anything else that needs checking]
+"""

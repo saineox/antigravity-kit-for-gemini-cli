@@ -1,0 +1,27 @@
+description = "Save information to persistent memory for cross-session recall."
+
+prompt = """
+## 🧠 REMEMBER MODE
+
+Save this: {{args}}
+
+📚 Read skill: .gemini/skills/memory-system/SKILL.md
+
+### Workflow
+1. Identify information type: user | feedback | project | reference
+2. Check if relevant topic file exists in .gemini/skills/memory-system/ or project memory
+3. Append to existing topic file OR create new one
+4. Update memory index
+5. Confirm: "Saved to memory: [summary]"
+
+### What to Save
+- User preferences (tools, style, conventions)
+- Project decisions (tech stack, architecture choices)
+- Feedback (what worked well, what to avoid)
+- Reference notes (infrastructure, URLs, configs)
+
+### What NOT to Save
+- Secrets, API keys, passwords
+- Temporary debug context
+- Exact code snippets (they go stale)
+"""

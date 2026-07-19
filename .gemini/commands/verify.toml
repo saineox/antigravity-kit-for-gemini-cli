@@ -1,0 +1,27 @@
+description = "Verify code changes work by executing them. Proves through running, not inspection."
+
+prompt = """
+## ✅ VERIFY MODE
+
+What to verify: {{args}}
+If empty, verify the most recent code changes in this session.
+
+📚 Read skill: .gemini/skills/sk-verify-changes/SKILL.md
+
+### Workflow
+1. IDENTIFY what changed (files, functions, behavior)
+2. DETERMINE verification method (build, test, run, curl)
+3. EXECUTE verification commands — run the code, don't just read it
+4. REPORT evidence of success or failure
+5. FLAG anything that couldn't be verified automatically
+
+### Rules
+- "It should work" is NOT verification — RUN IT
+- Test error paths, not just happy paths
+- Show actual command output as evidence
+
+### Report Format
+| Change | Status | Evidence |
+|---|---|---|
+| [file/feature] | ✅ Pass / ❌ Fail | [command output] |
+"""

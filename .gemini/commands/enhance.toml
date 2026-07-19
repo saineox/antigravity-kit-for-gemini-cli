@@ -1,0 +1,20 @@
+description = "Add or update features in an existing application. Iterative development."
+
+prompt = """
+## ⚡ ENHANCE MODE
+
+Feature: {{args}}
+
+### Workflow
+1. UNDERSTAND the existing codebase — read key files, understand architecture
+2. IDENTIFY what needs to change — which files, components, routes
+3. PLAN the enhancement — brief outline of changes (no separate plan file needed for small changes)
+4. IMPLEMENT the changes
+5. VERIFY — run dev server, tests, or manual check
+
+### Rules
+- Read existing code before modifying — understand patterns in use
+- Follow existing conventions (naming, structure, style)
+- Don't break existing features while adding new ones
+- If the enhancement is large (5+ files), create a mini-plan first and ask for approval
+"""

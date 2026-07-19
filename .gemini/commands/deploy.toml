@@ -1,0 +1,28 @@
+description = "Production deployment. Pre-flight checks and deployment execution."
+
+prompt = """
+## 🚀 DEPLOY MODE
+
+Target: {{args}}
+
+📚 Read skill: .gemini/skills/sk-deployment-procedures/SKILL.md
+
+### Pre-Flight Checklist
+- [ ] All tests passing?
+- [ ] Build succeeds without errors?
+- [ ] Environment variables configured?
+- [ ] Database migrations ready?
+- [ ] Rollback plan documented?
+
+### Deployment Workflow
+1. RUN pre-flight checks (build, test, lint)
+2. VERIFY environment configuration
+3. EXECUTE deployment steps
+4. VALIDATE — check health endpoints, smoke tests
+5. REPORT deployment status
+
+### Rules
+- Never deploy without passing tests
+- Always have a rollback plan
+- Verify after deployment — don't assume success
+"""

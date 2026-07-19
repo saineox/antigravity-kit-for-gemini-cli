@@ -1,0 +1,26 @@
+description = "Start, stop, or check local dev server. Preview your application."
+
+prompt = """
+## 👁️ PREVIEW MODE
+
+Action: {{args}}
+
+### Commands
+- `/preview` or `/preview start` — Start dev server
+- `/preview stop` — Stop running server
+- `/preview status` — Check if server is running
+
+### Workflow
+1. Detect project type from package.json, requirements.txt, etc.
+2. Determine correct start command (npm run dev, python manage.py runserver, etc.)
+3. Execute and report the URL
+
+### Auto-Detection
+| File Found | Start Command |
+|---|---|
+| package.json with "dev" script | npm run dev |
+| package.json with "start" script | npm start |
+| requirements.txt + manage.py | python manage.py runserver |
+| Cargo.toml | cargo run |
+| go.mod | go run . |
+"""
