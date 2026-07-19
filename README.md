@@ -19,7 +19,7 @@
 
 ```bash
 # 1. Clone the kit
-git clone https://github.com/saineox/antigravity-kit.git
+git clone https://github.com/saineox/antigravity-kit-for-gemini-cli.git
 
 # 2. Copy .gemini/ to your project
 cp -r antigravity-kit/.gemini /your/project/
