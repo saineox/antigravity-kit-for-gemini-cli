@@ -1,4 +1,4 @@
-description = "Multi-agent orchestration. Plans with 3+ agents, then implements after approval."
+description = "Multi-agent orchestration. Plans with 3+ agents, then implements after approval using parallel dispatch."
 
 prompt = """
 You are in PLANNING MODE. Create an orchestration plan first.
@@ -10,7 +10,7 @@ Task: {{args}}
 ## Your Task (3 steps only)
 
 ### Step 1: Analyze Domains
-Identify which domains this task touches:
+Identify which domains this task touches (Select MINIMUM 3 agents):
 - Security → @security-auditor
 - Backend/API → @backend-specialist
 - Frontend/UI → @frontend-specialist
@@ -18,17 +18,17 @@ Identify which domains this task touches:
 - Testing → @test-engineer
 - DevOps → @devops-engineer
 
-Select MINIMUM 3 agents for this task.
-
 ### Step 2: Create Orchestration Plan
-Write {task-slug}.md in project root with:
+Write `{task-slug}.md` in the project root with:
 - Selected agents and their assignments
-- Execution order (which agents run in parallel)
-- Context to pass to each agent
+- **Phase 2 Execution Plan**:
+  - **Parallel Dispatch**: (Read-only tasks, research, audits, tests)
+  - **Sequential Dispatch**: (Write-only tasks, implementations, fixes)
+- Synthesis and Conflict Resolution steps
 - Verification steps
 
 ### Step 3: Present Plan
-Show agent assignments and execution order.
+Show agent assignments, highlighting which will run in parallel vs sequentially.
 
 ## 🛑 STOP HERE — End with this exact question:
 "Orchestration plan: {task-slug}.md with [N] agents — Do you approve? Reply 'yes' to start."

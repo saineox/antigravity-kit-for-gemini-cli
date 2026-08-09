@@ -1,0 +1,30 @@
+# Antigravity Kit
+.gemini1.0.zip
+.gemini1.2.zip
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Python
+__pycache__/
+*.pyc
+.env
+.venv/
+
+# Build
+dist/
+build/
+
+# Local Plans
+.local_plans/

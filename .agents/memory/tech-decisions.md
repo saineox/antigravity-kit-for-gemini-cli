@@ -31,16 +31,15 @@ updated: 2026-07-06
 | Frontend task | ~1,788 |
 | Parallel dispatch (3 agents) | ~5,884 |
 
-## Custom Workflows (clean names)
+## Custom Commands (w- Prefix)
 | Category | Commands | STOP-only? |
 |---|---|---|
-| Planning | `/brainstorm`, `/plan`, `/create`, `/orchestrate` | ✅ YES |
-| Execution | `/debug`, `/verify`, `/test`, `/enhance`, `/deploy`, `/preview` | ❌ No |
-| Utility | `/remember`, `/status` | ❌ No |
+| Planning | `/w-brainstorm`, `/w-plan`, `/w-create`, `/w-orchestrate` | ✅ YES |
+| Execution | `/w-debug`, `/w-verify`, `/w-test`, `/w-enhance`, `/w-deploy`, `/w-preview` | ❌ No |
+| Utility | `/w-remember`, `/w-status` | ❌ No |
 
-- Location: `.gemini/commands/*.toml` (clean filenames)
-- Workflows = clean names. Confusing skills get `sk-` prefix.
-- 7 renamed skills: sk-brainstorming, sk-plan-writing, sk-systematic-debugging, sk-testing-patterns, sk-verify-changes, sk-deployment-procedures, sk-webapp-testing
+- Location: `.gemini/commands/w-*.toml`
+- `w-` prefix = workflow (action trigger). Skills = knowledge (no prefix).
 - Verify: `/commands list` in Gemini CLI
 
 ## Plan Mode Mechanism
@@ -57,8 +56,8 @@ updated: 2026-07-06
 - Skills folder content: 45 skills, ~62K tokens total, UNCHANGED
 
 ## Kit Inventory
-- 20 agents in `.gemini/agents/` (invoked via `@agent`)
-- 45 skills in `.gemini/skills/` (7 with `sk-` prefix for overlap disambiguation)
-- 12 workflows in `.gemini/commands/*.toml` (clean names, no prefix)
+- 20 agents in `.gemini/agents/` (@agent namespace)
+- 45 skills in `.gemini/skills/` (knowledge — no namespace)
+- 12 workflows in `.gemini/commands/w-` (-* namespace)
 - 1 GEMINI.md global prompt (~585 tokens)
 - 1 README.md SOP document

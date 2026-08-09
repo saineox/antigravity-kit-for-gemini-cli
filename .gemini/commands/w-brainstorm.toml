@@ -27,8 +27,8 @@ For each option:
 - Clear recommendation with reasoning
 
 ## 🛑 STOP HERE — End with this exact question:
-"Which direction would you like to explore? If ready, use `/plan` to create a detailed plan."
+"Which direction would you like to explore? If ready, use `/w-plan` to create a detailed plan."
 
 DO NOT create plan files. DO NOT write code. DO NOT proceed beyond Step 3.
-This command is BRAINSTORM ONLY. Planning is a separate command (`/plan`).
+This command is BRAINSTORM ONLY. Planning is a separate command (`/w-plan`).
 """
