@@ -19,6 +19,35 @@ This repository is a heavily optimized fork of the original Antigravity Kit. We 
 
 *Acknowledgements: This project was inspired by and originally forked from the foundational Antigravity Kit. This repository represents a separate, performance-focused evolution.*
 
+This repository is a heavily optimized fork of the original Antigravity Kit. We have fundamentally re-architected the token usage and orchestration layer to achieve:
+
+- **72% Lighter Global Context**: The `GEMINI.md` prompt is stripped to its absolute essentials (~176 tokens).
+- **80% Lighter Agents**: Heavy agents like `backend-specialist` and `database-architect` have been compressed. Their encyclopedic knowledge is now deferred to "Skills" that only load on-demand.
+- **Parallel Orchestration**: The `/w-orchestrate` workflow now features **Phase 2 Parallel Dispatch**, executing read-only tasks (audits, research, tests) simultaneously across multiple agents for massive speed gains.
+
+*Acknowledgements: This project was inspired by and originally forked from the foundational Antigravity Kit. This repository represents a separate, performance-focused evolution.*
+
+---
+
+## SRE Skill Suite Implementation Progress
+
+| Commit Feature | Added Assets | Impact on Base Kit |
+|----------------|--------------|--------------------|
+| `feat(workflows): add w-linux-debug` | `w-linux-debug` workflow | 5-phase debug workflow for Linux infra |
+| `feat(agents): add linux-infra-sre` | `linux-infra-sre` agent | Intelligent routing for Linux domains |
+| `feat(skills): add linux-virtualization-correlator` | `linux-virtualization-correlator` | Cross-layer KVM <-> Satellite correlation |
+| `feat(skills): add redhat-satellite-lifecycle` | `redhat-satellite-lifecycle` + 4 references | Adds Satellite patching/registration diagnostics |
+| `feat(skills): add kvm-linux-virtualization` | `kvm-linux-virtualization` + 5 references | Adds KVM/libvirt VM diagnostics |
+| `feat(workflows): add w-openshift-debug` | `w-openshift-debug` workflow | 5-phase debug workflow for OpenShift |
+| `feat(agents): add openshift-sre` | `openshift-sre` agent | Intelligent routing across 6 OpenShift domains |
+| `feat(skills): add cicd-architecture` | `cicd-architecture` | Adds multi-domain cross-system correlation |
+| `feat(skills): add jenkins-pipeline` | `jenkins-pipeline` + 6 references | Adds Jenkins on OpenShift diagnostics |
+| `feat(skills): add openshift-tekton` | `openshift-tekton` + 5 references | Adds Tekton pipeline engineering |
+| `feat(skills): add openshift-ansible` | `openshift-ansible` + 3 references | Adds AAP/AWX playbook diagnostics |
+| `feat(skills): add openshift-gitops` | `openshift-gitops` + 3 references | Adds ArgoCD/GitOps diagnostics |
+| `feat(skills): add openshift-gpu` | `openshift-gpu` + 4 references | Adds NVIDIA GPU Operator domain |
+| `feat(skills): add openshift-platform` | `openshift-platform` + 4 references | Zero overlap; adds OpenShift core diagnostics |
+
 ---
 
 ## What is Antigravity Kit?
@@ -41,6 +70,21 @@ Antigravity Kit transforms your Gemini CLI into a **multi-agent development powe
 ## Quick Start
 
 ### 1. Install Gemini CLI
+
+```bash
+npm install -g @anthropic-ai/gemini-cli
+```
+
+### 2. Copy the Kit to Your Project
+
+```bash
+# Clone this repo
+git clone https://github.com/saineox/antigravity-kit-for-gemini-cli.git
+
+# Copy .gemini/ folder to your project
+cp -r antigravity-kit-for-gemini-cli/.gemini/ your-project/.gemini/
+```
+
 
 ```bash
 npm install -g @anthropic-ai/gemini-cli
