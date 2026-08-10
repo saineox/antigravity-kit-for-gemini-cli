@@ -25,6 +25,7 @@ This repository is a heavily optimized fork of the original Antigravity Kit. We 
 
 | Commit Feature | Added Assets | Impact on Base Kit |
 |----------------|--------------|--------------------|
+| `feat(workflows): add w-openshift-debug` | `w-openshift-debug` workflow | 5-phase debug workflow for OpenShift |
 | `feat(agents): add openshift-sre` | `openshift-sre` agent | Intelligent routing across 6 OpenShift domains |
 | `feat(skills): add cicd-architecture` | `cicd-architecture` | Adds multi-domain cross-system correlation |
 | `feat(skills): add jenkins-pipeline` | `jenkins-pipeline` + 6 references | Adds Jenkins on OpenShift diagnostics |
