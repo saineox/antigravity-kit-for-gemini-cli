@@ -25,6 +25,7 @@ This repository is a heavily optimized fork of the original Antigravity Kit. We 
 
 | Commit Feature | Added Assets | Impact on Base Kit |
 |----------------|--------------|--------------------|
+| `feat(workflows): add w-linux-debug` | `w-linux-debug` workflow | 5-phase debug workflow for Linux infra |
 | `feat(agents): add linux-infra-sre` | `linux-infra-sre` agent | Intelligent routing for Linux domains |
 | `feat(skills): add linux-virtualization-correlator` | `linux-virtualization-correlator` | Cross-layer KVM <-> Satellite correlation |
 | `feat(skills): add redhat-satellite-lifecycle` | `redhat-satellite-lifecycle` + 4 references | Adds Satellite patching/registration diagnostics |
