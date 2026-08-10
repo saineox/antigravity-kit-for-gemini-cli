@@ -25,6 +25,7 @@ This repository is a heavily optimized fork of the original Antigravity Kit. We 
 
 | Commit Feature | Added Assets | Impact on Base Kit |
 |----------------|--------------|--------------------|
+| `feat(agents): add linux-infra-sre` | `linux-infra-sre` agent | Intelligent routing for Linux domains |
 | `feat(skills): add linux-virtualization-correlator` | `linux-virtualization-correlator` | Cross-layer KVM <-> Satellite correlation |
 | `feat(skills): add redhat-satellite-lifecycle` | `redhat-satellite-lifecycle` + 4 references | Adds Satellite patching/registration diagnostics |
 | `feat(skills): add kvm-linux-virtualization` | `kvm-linux-virtualization` + 5 references | Adds KVM/libvirt VM diagnostics |
