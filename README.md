@@ -25,6 +25,7 @@ This repository is a heavily optimized fork of the original Antigravity Kit. We 
 
 | Commit Feature | Added Assets | Impact on Base Kit |
 |----------------|--------------|--------------------|
+| `feat(skills): add openshift-ansible` | `openshift-ansible` + 3 references | Adds AAP/AWX playbook diagnostics |
 | `feat(skills): add openshift-gitops` | `openshift-gitops` + 3 references | Adds ArgoCD/GitOps diagnostics |
 | `feat(skills): add openshift-gpu` | `openshift-gpu` + 4 references | Adds NVIDIA GPU Operator domain |
 | `feat(skills): add openshift-platform` | `openshift-platform` + 4 references | Zero overlap; adds OpenShift core diagnostics |
