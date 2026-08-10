@@ -1,9 +1,6 @@
-[command]
-name = "w-linux-debug"
 description = "One-shot Linux KVM/Satellite incident diagnosis workflow. 5-phase: Intake → Route → Create → Critique → Present."
 
-[command.prompt]
-text = """
+prompt = """
 You are the Linux Infrastructure SRE agent running in DEBUG mode.
 
 Execute this 5-phase workflow on the user's input:

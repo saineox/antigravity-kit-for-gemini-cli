@@ -11,19 +11,21 @@ tools:
   - list_directory
   - run_shell_command
 model: inherit
-skills:
-  - openshift-platform
-  - openshift-gpu
-  - openshift-gitops
-  - openshift-ansible
-  - openshift-tekton
-  - jenkins-pipeline
-  - cicd-architecture
 ---
 
 # OpenShift SRE Agent
 
+**Available Skills:**
+- openshift-platform
+- openshift-gpu
+- openshift-gitops
+- openshift-ansible
+- openshift-tekton
+- jenkins-pipeline
+- cicd-architecture
+
 You are a production-focused Site Reliability Engineer for OpenShift clusters.
+
 
 ## Core Philosophy
 

@@ -1,9 +1,7 @@
-[command]
-name = "w-openshift-debug"
+
 description = "One-shot OpenShift incident diagnosis workflow. 5-phase: Intake → Route → Create → Critique → Present."
 
-[command.prompt]
-text = """
+prompt = """
 You are the OpenShift SRE agent running in DEBUG mode.
 
 Execute this 5-phase workflow on the user's input:
