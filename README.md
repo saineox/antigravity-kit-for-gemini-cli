@@ -21,6 +21,14 @@ This repository is a heavily optimized fork of the original Antigravity Kit. We 
 
 ---
 
+## SRE Skill Suite Implementation Progress
+
+| Commit Feature | Added Assets | Impact on Base Kit |
+|----------------|--------------|--------------------|
+| `feat(skills): add openshift-platform` | `openshift-platform` + 4 references | Zero overlap; adds OpenShift core diagnostics |
+
+---
+
 ## What is Antigravity Kit?
 
 Antigravity Kit transforms your Gemini CLI into a **multi-agent development powerhouse**. Instead of a single AI assistant, you get a team of 20 specialists — each with domain expertise, isolated tool access, and on-demand knowledge loading.
