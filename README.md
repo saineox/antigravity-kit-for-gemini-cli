@@ -25,6 +25,7 @@ This repository is a heavily optimized fork of the original Antigravity Kit. We 
 
 | Commit Feature | Added Assets | Impact on Base Kit |
 |----------------|--------------|--------------------|
+| `feat(skills): add cicd-architecture` | `cicd-architecture` | Adds multi-domain cross-system correlation |
 | `feat(skills): add jenkins-pipeline` | `jenkins-pipeline` + 6 references | Adds Jenkins on OpenShift diagnostics |
 | `feat(skills): add openshift-tekton` | `openshift-tekton` + 5 references | Adds Tekton pipeline engineering |
 | `feat(skills): add openshift-ansible` | `openshift-ansible` + 3 references | Adds AAP/AWX playbook diagnostics |
