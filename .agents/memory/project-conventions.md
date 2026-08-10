@@ -26,19 +26,20 @@ updated: 2026-07-06
 - `Bash` + `Agent` both → `run_shell_command` (deduplicate)
 - Required fields: `name`, `description`, `tools` (array), `model`
 
-## Gemini CLI Commands Format
-- Commands: `.gemini/commands/*.toml` (clean names, no prefix)
+## Gemini CLI Commands Format (w- prefix)
+- Commands: `.gemini/commands/*.toml`
+- Subdirectory `-` creates `/w-command` namespace (colon is auto-generated)
+- **w-* = workflow** (action trigger). Skills = knowledge (no prefix).
 - Format: `description = "..."` + `prompt = """..."""` + `{{args}}` placeholder
-- File name = command name (brainstorm.toml → `/brainstorm`)
+- File name = command name (-brainstorm.toml → `/brainstorm`)
 - Run `/commands list` to verify, `/commands reload` after edits
 
 ## Workflow vs Skill Distinction (CRITICAL)
-- **Workflow** (clean name): WHAT TO DO — `/brainstorm`, `/plan`, `/debug`, etc.
-- **Skill** (`sk-` prefix on confusing ones): HOW TO THINK — `sk-brainstorming`, `sk-plan-writing`, etc.
-- Workflows are typed frequently → clean names (no prefix)
-- Skills that overlap with workflow names get `sk-` prefix to prevent confusion
-- Example: `/brainstorm` (workflow) ≠ `sk-brainstorming` (skill)
-- Non-overlapping skills keep original names: `frontend-design`, `api-patterns`, etc.
+- **Workflow** (sk-*): WHAT TO DO — sequence of steps, action trigger, orchestration
+- **Skill** (no prefix): HOW TO THINK — principles, patterns, reference material
+- A workflow TRIGGERS actions. A skill INFORMS decisions.
+- Example: `/brainstorm` (workflow) ≠ `brainstorming/SKILL.md` (skill)
+- The `-` namespace eliminates confusion completely
 
 ## STOP-Only Prompt Design (Planning Workflows)
 - Planning workflows (/brainstorm, /plan, /create, /orchestrate) use STOP-only design

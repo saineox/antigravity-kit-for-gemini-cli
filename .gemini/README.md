@@ -152,7 +152,7 @@ Press `y` to approve. The skill's instructions will then be merged into the acti
 
 ## 🛠️ Workflow Commands
 
-Workflow commands are in `.gemini/commands/*.toml` (clean names — no prefix). Skills that overlap with workflow names use `sk-` prefix to prevent confusion.
+Workflow commands use a `w-` prefix (`.gemini/commands/*.toml`). They trigger action sequences. Skills (in `.gemini/skills/`) are knowledge libraries — never confuse them.
 
 ### Planning Workflows (STOP-only — no code until approved)
 | Command | Description |
@@ -202,7 +202,7 @@ Workflow commands are in `.gemini/commands/*.toml` (clean names — no prefix). 
 .gemini/
 ├── GEMINI.md       (Global system prompt — loaded at session start)
 ├── README.md       (This SOP document)
-├── commands/       (12 Workflow Commands)
+├── commands/    (12 Workflow Commands — /* namespace)
 │   ├── brainstorm.toml   (/brainstorm — STOP-only)
 │   ├── plan.toml         (/plan — STOP-only)
 │   ├── create.toml       (/create — STOP-only)
@@ -248,6 +248,6 @@ Workflow commands are in `.gemini/commands/*.toml` (clean names — no prefix). 
 | File | Purpose | Loaded When |
 |---|---|---|
 | `GEMINI.md` | Global rules: routing, gates, commands reference | Every session start |
-| `commands/*.toml` | 12 workflow commands (STOP-only for planning) | When invoked via `/command` |
+| `commands/*.toml` | 12 Workflow commands (STOP-only for planning) | When invoked via `/*` |
 | `agents/*.md` | 20 specialist agent definitions with tool isolation | When invoked via `@agent` |
-| `skills/*/SKILL.md` | 45+ domain knowledge skills (on-demand, `sk-` for overlaps) | When activated by agents |
+| `skills/*/SKILL.md` | 45+ domain knowledge skills (loaded on-demand) | When activated by agents |

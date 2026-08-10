@@ -9,13 +9,14 @@
 ## Project
 - [project] AG Kit is dual-format: `.agents/` for IDE, `.gemini/` for Gemini CLI → project-conventions.md
 - [project] Always create new dedicated branch for major code changes → project-conventions.md
+- [project] This repo is an extreme-performance fork of the original Antigravity Kit → project-conventions.md
 - [project] Gemini CLI agents use snake_case tool names (read_file, not Read) → project-conventions.md
 - [project] Agent frontmatter: must have opening + closing `---`, YAML array tools → project-conventions.md
-- [project] GEMINI.md must stay lean (<600 tokens) — loads on every request → project-conventions.md
+- [project] GEMINI.md must stay lean (<200 tokens) — loads on every request → project-conventions.md
 - [project] Agents use Quick Mode / Full Mode pattern — load skills on-demand → project-conventions.md
 - [project] intelligent-routing skill is DEPRECATED (routing built into GEMINI.md) → project-conventions.md
-- [project] Gemini CLI workflows use clean names: /brainstorm, /plan, /debug, etc. → project-conventions.md
-- [project] Confusing skills get sk- prefix: sk-brainstorming, sk-plan-writing, etc. → project-conventions.md
+- [project] Gemini CLI workflows use `w-` prefix: `/w-brainstorm`, `/w-plan`, etc. → project-conventions.md
+- [project] `w-` = workflow (action trigger). Skills = knowledge (no prefix). Never confuse → project-conventions.md
 - [project] Planning workflows use STOP-only prompts — end with question, no forward references → project-conventions.md
 
 ## Reference
@@ -37,5 +38,6 @@
 - [resolved] PascalCase → snake_case tool names (Invalid tool name error) → issues-resolved.md
 - [resolved] Missing closing `---` in 9 agents (frontmatter parse error) → issues-resolved.md
 - [resolved] No .gemini/workflows/ folder → created .gemini/commands/*.toml instead → issues-resolved.md
-- [resolved] CLI not staying in plan mode → Plan Gate pattern in TOML prompts → issues-resolved.md
+- [resolved] CLI not staying in plan mode → STOP-only prompt design (removed forward refs) → issues-resolved.md
 - [resolved] Token bloat in agents → 62-82% compression via Option B: Compiled Slim → issues-resolved.md
+- [resolved] Workflow/skill confusion → w- prefix on all TOML workflow commands → issues-resolved.md
