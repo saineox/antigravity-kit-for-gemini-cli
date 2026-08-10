@@ -1,6 +1,6 @@
 # 🚀 Antigravity Kit for Gemini CLI
 
-> **Extreme-Performance AI agent framework** — 20 specialist agents, 45 skills, and 12 workflow commands for the [Gemini CLI](https://github.com/google-gemini/gemini-cli). Optimized for 10x speed and parallel orchestration.
+> **Extreme-Performance AI agent framework** — 22 specialist agents, 56 skills, and 14 workflow commands for the [Gemini CLI](https://github.com/google-gemini/gemini-cli). Optimized for 10x speed and parallel orchestration.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Gemini CLI](https://img.shields.io/badge/Gemini%20CLI-v0.53+-brightgreen.svg)](https://github.com/google-gemini/gemini-cli)
@@ -45,15 +45,15 @@ This repository is a heavily optimized fork of the original Antigravity Kit. We 
 
 ## What is Antigravity Kit?
 
-Antigravity Kit transforms your Gemini CLI into a **multi-agent development powerhouse**. Instead of a single AI assistant, you get a team of 20 specialists — each with domain expertise, isolated tool access, and on-demand knowledge loading.
+Antigravity Kit transforms your Gemini CLI into a **multi-agent development powerhouse**. Instead of a single AI assistant, you get a team of 22 specialists — each with domain expertise, isolated tool access, and on-demand knowledge loading.
 
 ### Key Features
 
 | Feature | Description |
 |---|---|
-| 🤖 **20 Specialist Agents** | Frontend, Backend, Security, DevOps, Mobile, Database, and more |
-| 📚 **45 Domain Skills** | Architecture, API design, testing patterns, deployment — loaded on-demand |
-| ⚡ **12 Workflow Commands** | `/w-brainstorm`, `/w-plan`, `/w-debug`, `/w-test` and more |
+| 🤖 **22 specialist Agents** | Frontend, Backend, Security, DevOps, Mobile, Database, and more |
+| 📚 **56 Domain Skills** | Architecture, API design, testing patterns, deployment — loaded on-demand |
+| ⚡ **14 workflow Commands** | `/w-brainstorm`, `/w-plan`, `/w-debug`, `/w-test` and more |
 | 🛡️ **Plan Gate** | Planning workflows STOP and wait for approval — no runaway code generation |
 | 🧠 **Cross-Session Memory** | Persistent memory system remembers decisions across sessions |
 | 📊 **Parallel Dispatch** | `orchestrator` dispatches read-heavy tasks in parallel for 2-4x speedups |
@@ -153,12 +153,12 @@ Agents are specialists invoked with `@agent-name`. Each has isolated tool access
 your-project/
 └── .gemini/                      ← Copy this folder to any project
     ├── GEMINI.md                  ← Global system prompt (~600 tokens)
-    ├── commands/                  ← 12 Workflow Commands (w-*.toml)
+    ├── commands/                  ← 14 workflow Commands (w-*.toml)
     │   ├── w-brainstorm.toml      ← /w-brainstorm (STOP-only)
     │   ├── w-plan.toml            ← /w-plan (STOP-only)
     │   ├── w-debug.toml           ← /w-debug (direct)
     │   └── ...
-    ├── agents/                    ← 20 Specialist Agents (@agent)
+    ├── agents/                    ← 22 specialist Agents (@agent)
     │   ├── orchestrator.md
     │   ├── frontend-specialist.md
     │   └── ...
