@@ -25,6 +25,7 @@
 - [reference] 12 workflows (4 STOP-only + 6 execution + 2 utility), 20 agents, 45 skills → tech-decisions.md
 - [reference] 7 skills renamed with sk- prefix to avoid workflow name confusion → tech-decisions.md
 - [reference] Token baseline: GEMINI.md ~585, orchestrator ~1223, frontend ~1203 → tech-decisions.md
+- [reference] SRE Skill Suite v4.0: 2-Tier loading model (Tier 1 index, Tier 2 refs) saves 50-80% tokens. Includes OpenShift, KVM, Satellite. → tech-decisions.md
 
 ## Feedback
 - [feedback] Critical analysis ("10x better") is valued — user wants expert-level critique → feedback-history.md

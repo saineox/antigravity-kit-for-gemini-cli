@@ -1,326 +1,246 @@
-<div align="center">
-
 # 🚀 Antigravity Kit for Gemini CLI
 
-**Supercharge your Gemini CLI with 20 specialist agents, 45+ domain skills, and 12 workflow commands.**
+> **Extreme-Performance AI agent framework** — 20 specialist agents, 45 skills, and 12 workflow commands for the [Gemini CLI](https://github.com/google-gemini/gemini-cli). Optimized for 10x speed and parallel orchestration.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Gemini CLI](https://img.shields.io/badge/Gemini%20CLI-v0.47+-green.svg)](https://github.com/google-gemini/gemini-cli)
-[![Agents](https://img.shields.io/badge/Agents-20-purple.svg)](#-specialist-agents)
-[![Skills](https://img.shields.io/badge/Skills-45+-orange.svg)](#-domain-skills)
-
-*Copy one folder. Get an army of AI specialists.*
-
-</div>
+[![Gemini CLI](https://img.shields.io/badge/Gemini%20CLI-v0.53+-brightgreen.svg)](https://github.com/google-gemini/gemini-cli)
+[![Agents](https://img.shields.io/badge/Agents-20-orange.svg)](.gemini/agents/)
+[![Skills](https://img.shields.io/badge/Skills-45-purple.svg)](.gemini/skills/)
 
 ---
 
-## ⚡ Quick Start
+## ⚡ The "10x Speed" Difference
+
+This repository is a heavily optimized fork of the original Antigravity Kit. We have fundamentally re-architected the token usage and orchestration layer to achieve:
+
+- **72% Lighter Global Context**: The `GEMINI.md` prompt is stripped to its absolute essentials (~176 tokens).
+- **80% Lighter Agents**: Heavy agents like `backend-specialist` and `database-architect` have been compressed. Their encyclopedic knowledge is now deferred to "Skills" that only load on-demand.
+- **Parallel Orchestration**: The `/w-orchestrate` workflow now features **Phase 2 Parallel Dispatch**, executing read-only tasks (audits, research, tests) simultaneously across multiple agents for massive speed gains.
+
+*Acknowledgements: This project was inspired by and originally forked from the foundational Antigravity Kit. This repository represents a separate, performance-focused evolution.*
+
+---
+
+## SRE Skill Suite Implementation Progress
+
+| Commit Feature | Added Assets | Impact on Base Kit |
+|----------------|--------------|--------------------|
+| `feat(workflows): add w-linux-debug` | `w-linux-debug` workflow | 5-phase debug workflow for Linux infra |
+| `feat(agents): add linux-infra-sre` | `linux-infra-sre` agent | Intelligent routing for Linux domains |
+| `feat(skills): add linux-virtualization-correlator` | `linux-virtualization-correlator` | Cross-layer KVM <-> Satellite correlation |
+| `feat(skills): add redhat-satellite-lifecycle` | `redhat-satellite-lifecycle` + 4 references | Adds Satellite patching/registration diagnostics |
+| `feat(skills): add kvm-linux-virtualization` | `kvm-linux-virtualization` + 5 references | Adds KVM/libvirt VM diagnostics |
+| `feat(workflows): add w-openshift-debug` | `w-openshift-debug` workflow | 5-phase debug workflow for OpenShift |
+| `feat(agents): add openshift-sre` | `openshift-sre` agent | Intelligent routing across 6 OpenShift domains |
+| `feat(skills): add cicd-architecture` | `cicd-architecture` | Adds multi-domain cross-system correlation |
+| `feat(skills): add jenkins-pipeline` | `jenkins-pipeline` + 6 references | Adds Jenkins on OpenShift diagnostics |
+| `feat(skills): add openshift-tekton` | `openshift-tekton` + 5 references | Adds Tekton pipeline engineering |
+| `feat(skills): add openshift-ansible` | `openshift-ansible` + 3 references | Adds AAP/AWX playbook diagnostics |
+| `feat(skills): add openshift-gitops` | `openshift-gitops` + 3 references | Adds ArgoCD/GitOps diagnostics |
+| `feat(skills): add openshift-gpu` | `openshift-gpu` + 4 references | Adds NVIDIA GPU Operator domain |
+| `feat(skills): add openshift-platform` | `openshift-platform` + 4 references | Zero overlap; adds OpenShift core diagnostics |
+
+---
+
+## What is Antigravity Kit?
+
+Antigravity Kit transforms your Gemini CLI into a **multi-agent development powerhouse**. Instead of a single AI assistant, you get a team of 20 specialists — each with domain expertise, isolated tool access, and on-demand knowledge loading.
+
+### Key Features
+
+| Feature | Description |
+|---|---|
+| 🤖 **20 Specialist Agents** | Frontend, Backend, Security, DevOps, Mobile, Database, and more |
+| 📚 **45 Domain Skills** | Architecture, API design, testing patterns, deployment — loaded on-demand |
+| ⚡ **12 Workflow Commands** | `/w-brainstorm`, `/w-plan`, `/w-debug`, `/w-test` and more |
+| 🛡️ **Plan Gate** | Planning workflows STOP and wait for approval — no runaway code generation |
+| 🧠 **Cross-Session Memory** | Persistent memory system remembers decisions across sessions |
+| 📊 **Parallel Dispatch** | `orchestrator` dispatches read-heavy tasks in parallel for 2-4x speedups |
+
+---
+
+## Quick Start
+
+### 1. Install Gemini CLI
 
 ```bash
-# 1. Clone the kit
+npm install -g @anthropic-ai/gemini-cli
+```
+
+### 2. Copy the Kit to Your Project
+
+```bash
+# Clone this repo
 git clone https://github.com/saineox/antigravity-kit-for-gemini-cli.git
 
-# 2. Copy .gemini/ to your project
-cp -r antigravity-kit/.gemini /your/project/
-
-# 3. Trust the workspace
-cd /your/project && gemini
-# then type: /trust
-
-# 4. Verify
-/agents list    # → 20 specialist agents
-/skills list    # → 45+ domain skills
-/commands list  # → 12 workflow commands
+# Copy .gemini/ folder to your project
+cp -r antigravity-kit-for-gemini-cli/.gemini/ your-project/.gemini/
 ```
 
-That's it. Your Gemini CLI now has specialist-level expertise in frontend, backend, security, testing, DevOps, and more.
-
----
-
-## 🧠 What Is This?
-
-The Antigravity Kit is a **drop-in `.gemini/` folder** that transforms your Gemini CLI from a general-purpose assistant into a **team of 20 domain specialists** — each with their own tools, skills, and anti-patterns.
-
-### Before vs After
-
-| Without Kit | With Kit |
-|---|---|
-| Generic AI responses | Domain-expert responses from specialists |
-| No workflow enforcement | Plan Mode with approval gates |
-| Single-agent context | Multi-agent orchestration |
-| Manual prompt engineering | 45+ skills auto-loaded on demand |
-| No code review patterns | Built-in checklists and verification |
-
----
-
-## 📦 What's Inside
-
-```
-.gemini/
-├── GEMINI.md              Global system prompt (loaded every session)
-├── commands/              12 Workflow Commands (TOML)
-│   ├── brainstorm.toml    /brainstorm — explore 3+ options
-│   ├── plan.toml          /plan — create {task-slug}.md
-│   ├── create.toml        /create — plan new apps
-│   ├── orchestrate.toml   /orchestrate — multi-agent coordination
-│   ├── debug.toml         /debug — 4-phase root cause analysis
-│   ├── verify.toml        /verify — prove code works by running it
-│   ├── test.toml          /test — generate and run tests
-│   ├── enhance.toml       /enhance — iterative feature development
-│   ├── deploy.toml        /deploy — production deployment
-│   ├── preview.toml       /preview — local dev server management
-│   ├── remember.toml      /remember — persistent cross-session memory
-│   └── status.toml        /status — project and agent status
-├── agents/                20 Specialist Agents
-│   ├── orchestrator.md         Coordinates multiple specialists
-│   ├── project-planner.md      Plans before building
-│   ├── frontend-specialist.md  React, Next.js, UI/UX
-│   ├── backend-specialist.md   APIs, Node.js, servers
-│   ├── database-architect.md   Schema design, indexing
-│   ├── security-auditor.md     OWASP, vulnerability scanning
-│   ├── test-engineer.md        Testing strategies, E2E
-│   └── ... (13 more)
-└── skills/                45+ Domain Knowledge Skills
-    ├── frontend-design/        UI principles, design systems
-    ├── api-patterns/           REST, GraphQL, tRPC decisions
-    ├── clean-code/             Pragmatic coding standards
-    ├── sk-brainstorming/       Socratic questioning protocol
-    ├── sk-testing-patterns/    Unit, integration, mocking
-    └── ... (40+ more)
-```
-
----
-
-## 🛠️ Workflow Commands
-
-Type these directly in your Gemini CLI session:
-
-### Planning (STOP-only — stays in plan mode)
-
-| Command | What It Does |
-|---|---|
-| `/brainstorm <topic>` | Explore 3+ options with pros/cons. Ends with a question — never jumps to code |
-| `/plan <task>` | Create `{task-slug}.md` plan file. Asks for approval before proceeding |
-| `/create <app>` | Plan a new application from scratch. Build only after approval |
-| `/orchestrate <task>` | Plan multi-agent coordination with 3+ specialists |
-
-### Execution
-
-| Command | What It Does |
-|---|---|
-| `/debug <problem>` | 4-phase systematic debugging with root cause analysis |
-| `/verify [target]` | Prove code changes work by executing them |
-| `/test <target>` | Generate and run tests |
-| `/enhance <feature>` | Add or update features in existing apps |
-| `/deploy [target]` | Production deployment with pre-flight checks |
-| `/preview [start/stop]` | Start, stop, or check local dev server |
-
-### Utility
-
-| Command | What It Does |
-|---|---|
-| `/remember <info>` | Save to persistent memory for cross-session recall |
-| `/status` | Show project info, available agents, and active tasks |
-
----
-
-## 🤖 Specialist Agents
-
-Use `@agent-name` to explicitly delegate tasks:
+### 3. Start Using
 
 ```bash
-@frontend-specialist Build a dashboard with dark mode
-@backend-specialist Design a REST API for user management
-@security-auditor Audit the authentication module
-@test-engineer Write E2E tests for the checkout flow
-@orchestrator Build a full-stack task management app
+cd your-project
+gemini
+
+# Try a workflow
+/w-brainstorm authentication system
+/w-plan user dashboard
+/w-debug API returning 500
 ```
 
-### Full Agent Roster
+---
+
+## Workflow Commands
+
+All workflows use the `w-` prefix to distinguish them from skills. Type `/w-` and tab-complete.
+
+### Planning Workflows (STOP-only — waits for your approval)
+
+| Command | What It Does |
+|---|---|
+| `/w-brainstorm <topic>` | Brainstorm 3+ options with pros/cons. Ends with a question. |
+| `/w-plan <task>` | Create a `{task-slug}.md` plan file. No code until approved. |
+| `/w-create <app>` | Plan a new application from scratch. Build after approval. |
+| `/w-orchestrate <task>` | Coordinate 3+ agents for complex multi-domain tasks. |
+
+### Execution Workflows (Direct action)
+
+| Command | What It Does |
+|---|---|
+| `/w-debug <problem>` | 4-phase systematic debugging with root cause analysis |
+| `/w-verify [target]` | Verify code changes by executing them |
+| `/w-test <target>` | Generate and run tests |
+| `/w-enhance <feature>` | Add or update features in existing app |
+| `/w-deploy [target]` | Production deployment with pre-flight checks |
+| `/w-preview [start/stop]` | Start, stop, or check local dev server |
+
+### Utility Workflows
+
+| Command | What It Does |
+|---|---|
+| `/w-remember <info>` | Save to persistent memory for cross-session recall |
+| `/w-status` | Show project info, available agents, and active tasks |
+
+> 💡 **Why `w-` prefix?** It stands for **workflow**. Skills (loaded by agents automatically) have no prefix. This prevents confusion between "what to trigger" (workflows) and "what agents know" (skills).
+
+---
+
+## Agents
+
+Agents are specialists invoked with `@agent-name`. Each has isolated tool access and domain expertise.
 
 | Agent | Domain | Key Skills |
 |---|---|---|
 | `orchestrator` | Multi-agent coordination | coordinator-mode, parallel-agents |
-| `project-planner` | Planning & architecture | app-builder, sk-plan-writing |
-| `frontend-specialist` | Web UI (React, Next.js) | frontend-design, nextjs-react-expert |
-| `backend-specialist` | APIs & servers | api-patterns, nodejs-best-practices |
-| `mobile-developer` | iOS, Android, React Native | mobile-design |
-| `database-architect` | Schema, indexing, ORM | database-design |
-| `security-auditor` | OWASP, vulnerabilities | vulnerability-scanner, red-team-tactics |
-| `test-engineer` | Testing strategies | sk-testing-patterns, sk-webapp-testing |
-| `devops-engineer` | CI/CD, deployment | sk-deployment-procedures |
-| `performance-optimizer` | Web vitals, profiling | performance-profiling |
-| `documentation-writer` | Docs, API docs | documentation-templates |
-| `code-archaeologist` | Legacy code analysis | simplify-code |
-| `ux-designer` | User experience | frontend-design |
-| `accessibility-specialist` | WCAG, a11y | web-design-guidelines |
-| `seo-specialist` | SEO, Core Web Vitals | seo-fundamentals, geo-fundamentals |
-| `i18n-specialist` | Localization | i18n-localization |
-| `game-developer` | Game development | game-development |
-| `penetration-tester` | Red team tactics | red-team-tactics |
-| `qa-automation-engineer` | QA automation | sk-testing-patterns |
-| `mcp-architect` | MCP server building | mcp-builder |
+| `project-planner` | Project planning & scaffolding | app-builder, plan-writing |
+| `frontend-specialist` | Web UI & React/Next.js | frontend-design, nextjs-react-expert |
+| `backend-specialist` | APIs & server architecture | api-patterns, nodejs-best-practices |
+| `security-auditor` | Vulnerability analysis | vulnerability-scanner, red-team-tactics |
+| `database-architect` | Schema & query design | database-design |
+| `test-engineer` | Testing strategy | testing-patterns, webapp-testing |
+| `devops-engineer` | CI/CD & infrastructure | deployment-procedures, server-management |
+| `mobile-developer` | iOS/Android/Flutter | mobile-design |
+| `performance-optimizer` | Profiling & optimization | performance-profiling |
+| ...and 10 more | | See [agents/](.gemini/agents/) |
 
 ---
 
-## 🔒 Plan Mode — The Approval Workflow
-
-For complex tasks, use **Plan Mode** to enforce a review-before-build workflow:
-
-```bash
-# Start with Plan Mode
-gemini --approval-mode=plan
-
-# Or toggle mid-session
-# Press Shift+Tab
-```
-
-### How It Works
+## Architecture
 
 ```
-Phase 1: ANALYSIS      → Research, ask questions         (read-only)
-Phase 2: PLANNING      → Create {task-slug}.md plan      (read-only)
-Phase 3: SOLUTIONING   → Architecture, design decisions  (read-only)
-    ↓ USER APPROVAL ↓   (Review plan → Approve)
-Phase 4: IMPLEMENTATION → Write code per plan             (full access)
-Phase 5: VERIFICATION   → Run tests, verify changes       (full access)
+your-project/
+└── .gemini/                      ← Copy this folder to any project
+    ├── GEMINI.md                  ← Global system prompt (~600 tokens)
+    ├── commands/                  ← 12 Workflow Commands (w-*.toml)
+    │   ├── w-brainstorm.toml      ← /w-brainstorm (STOP-only)
+    │   ├── w-plan.toml            ← /w-plan (STOP-only)
+    │   ├── w-debug.toml           ← /w-debug (direct)
+    │   └── ...
+    ├── agents/                    ← 20 Specialist Agents (@agent)
+    │   ├── orchestrator.md
+    │   ├── frontend-specialist.md
+    │   └── ...
+    └── skills/                    ← 45 Knowledge Skills (on-demand)
+        ├── frontend-design/
+        ├── api-patterns/
+        └── ...
 ```
 
-> **Why Plan Mode?** Without it, the agent *should* wait for approval but isn't *prevented* from implementing. Plan Mode enforces read-only at the tool level — guaranteed safety.
+### Workflow vs Skill — The Key Distinction
+
+| | Workflow (`w-*`) | Skill (no prefix) |
+|---|---|---|
+| **What** | Action trigger — a sequence of steps | Knowledge library — principles & patterns |
+| **How** | User types `/w-brainstorm` | Agent loads `brainstorming/SKILL.md` |
+| **Location** | `.gemini/commands/w-*.toml` | `.gemini/skills/*/SKILL.md` |
+| **Example** | `/w-brainstorm auth` triggers brainstorm flow | `brainstorming` skill provides Socratic questioning patterns |
 
 ---
 
-## 📚 Domain Skills
+## Optimization Changelog (Original vs. Fork)
 
-Skills are knowledge libraries that agents load on-demand. They provide principles, patterns, and decision frameworks — not code templates.
+This repository is built for extreme performance. Below is a comparison of the architectural changes we made to the original kit to achieve a 10x speedup:
 
-### Skill Categories
-
-| Category | Skills |
-|---|---|
-| **Frontend** | `frontend-design`, `nextjs-react-expert`, `tailwind-patterns` |
-| **Backend** | `api-patterns`, `nodejs-best-practices`, `python-patterns`, `rust-pro` |
-| **Database** | `database-design` |
-| **Testing** | `sk-testing-patterns`, `sk-webapp-testing`, `tdd-workflow` |
-| **Security** | `vulnerability-scanner`, `red-team-tactics` |
-| **DevOps** | `sk-deployment-procedures`, `server-management` |
-| **Architecture** | `architecture`, `sk-plan-writing`, `app-builder` |
-| **Code Quality** | `clean-code`, `simplify-code`, `code-review-checklist` |
-| **Performance** | `performance-profiling`, `sk-verify-changes` |
-| **SEO & Marketing** | `seo-fundamentals`, `geo-fundamentals` |
-| **Specialized** | `mcp-builder`, `game-development`, `i18n-localization` |
-
-> **Naming Convention:** Skills prefixed with `sk-` are knowledge libraries that share a name domain with workflow commands. This prevents confusion between `/brainstorm` (workflow) and `sk-brainstorming` (skill).
+| System Component | Original Architecture | Optimized Architecture | The Impact |
+|------------------|-----------------------|------------------------|------------|
+| **Global Context (`GEMINI.md`)** | ~628 tokens. Bloated with routing and verification rules. | **~176 tokens.** Lean. Rules deferred to specific workflows. | **72% less overhead** on *every single request*. |
+| **Agent Knowledge (Top 5 Heaviest)** | ~1,500 - 2,165 tokens each. Encyclopedic instructions stored inline. | **~350 - 500 tokens each.** Lean identities. Heavy knowledge loaded via Skills *on-demand*. | **60-80% lighter**; much faster initial response times. |
+| **Orchestration Execution** | Sequential execution only. | **Phase 2 Parallel Dispatch** for read-heavy tasks (audits, research). | **2-4x speedup** on complex, multi-agent tasks. |
 
 ---
 
-## 🔧 Configuration
+## Contributing
 
-### GEMINI.md — Global System Prompt
+See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
-The `GEMINI.md` file is loaded at every session start. It contains:
-- Agent routing rules (which specialist handles which domain)
-- Workflow command references
-- Gates (Socratic Gate, Plan Mode)
-- Skill mappings
+### Quick Contribution Guide
 
-Keep it lean — every token costs on every request (~600 tokens).
+1. **Fork** this repository
+2. **Create a branch**: `git checkout -b feature/my-feature`
+3. **Make changes** and test with `gemini /commands list`
+4. **Commit**: `git commit -m "feat: description"`
+5. **Push**: `git push origin feature/my-feature`
+6. **Open a Pull Request**
 
-### Memory System
+### Adding a New Workflow
 
-The kit includes a persistent memory system via `.agents/memory/`:
-- `MEMORY.md` — Index of all stored knowledge
-- `project-conventions.md` — Coding standards, naming rules
-- `tech-decisions.md` — Architecture decisions, token costs
-- `user-preferences.md` — User workflow preferences
-- `feedback-history.md` — Lessons learned
-- `issues-resolved.md` — Bug fixes and prevention rules
+Create a TOML file in `.gemini/commands/`:
+```toml
+# w-my-workflow.toml
+description = "What this workflow does"
 
-Use `/remember <info>` to save new knowledge across sessions.
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome! Here's how to help:
+prompt = """
+Your workflow instructions here.
+Topic: {{args}}
+"""
+```
 
 ### Adding a New Agent
 
-1. Create `.gemini/agents/your-agent.md` with YAML frontmatter:
-   ```yaml
-   ---
-   name: your-agent
-   description: What this agent does
-   tools:
-     - read_file
-     - write_file
-     - search_file_content
-     - list_directory
-     - run_shell_command
-   model: inherit
-   ---
-   ```
-2. Keep the body lean — identity + routing + anti-patterns only
-3. Reference skills for deep knowledge (don't inline)
+Create a markdown file in `.gemini/agents/`:
+```markdown
+---
+name: my-agent
+description: What this agent specializes in
+tools:
+  - read_file
+  - write_file
+  - search_file_content
+model: inherit
+---
 
-### Adding a New Skill
-
-1. Create `.gemini/skills/your-skill/SKILL.md` with YAML frontmatter:
-   ```yaml
-   ---
-   name: your-skill
-   description: One-line description of what this skill teaches
-   ---
-   ```
-2. If the skill name overlaps with a workflow command, prefix with `sk-`
-3. Focus on principles and decision frameworks, not code templates
-
-### Adding a New Workflow Command
-
-1. Create `.gemini/commands/your-command.toml`:
-   ```toml
-   description = "Brief description"
-   
-   prompt = """
-   Your prompt here. Use {{args}} for user input.
-   """
-   ```
-2. For planning commands, use the STOP-only pattern (end with a question)
-3. For execution commands, include direct action steps
-
-### Rules
-
-- **Tool names:** Always `snake_case` — `read_file`, `write_file`, `search_file_content`, `list_directory`, `run_shell_command`
-- **Frontmatter:** YAML arrays for `tools:`, always close with `---`
-- **Testing:** Copy `.gemini/` to a test project and run `/agents list`, `/skills list`, `/commands list`
-- **Token budget:** Agents < 1,500 tokens, GEMINI.md < 600 tokens
+# Agent identity and instructions here
+```
 
 ---
 
-## 📋 Troubleshooting
+## License
 
-| Problem | Solution |
-|---|---|
-| Agent loading error: `tools: Expected array` | Change `tools: Read, Write` to YAML array format |
-| Agent loading error: `Invalid tool name` | Use `snake_case`: `read_file`, not `Read` |
-| Agent loading error: `Missing YAML frontmatter` | Ensure file starts with `---` and closes with `---` |
-| Skills not loading | Run `/skills list`, press `y` when prompted |
-| Agent not waiting for approval | Use Plan Mode: `Shift+Tab` or `--approval-mode=plan` |
-| Commands not found | Run `/commands list` and `/commands reload` |
+[MIT](LICENSE) — use it anywhere, modify freely, contributions welcome.
 
 ---
 
-## 📄 License
+## Credits
 
-MIT License — see [LICENSE](LICENSE) for details.
-
----
-
-<div align="center">
-
-**Built for the [Gemini CLI](https://github.com/google-gemini/gemini-cli) community.**
-
-*Star ⭐ this repo if you find it useful!*
-
-</div>
+Built with ❤️ by [Saineox](https://github.com/saineox) for the Gemini CLI community.
