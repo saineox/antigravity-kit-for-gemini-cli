@@ -1,6 +1,6 @@
 # Local planning files (brainstorms, speed optimizations, etc)
 .local_plans/
-
+.agents/
 # OS generated files
 .DS_Store
 .DS_Store?
