@@ -5,9 +5,11 @@ You are in PLANNING MODE. Plan the application first.
 
 🛑 THIS COMMAND CREATES A PLAN ONLY. Building happens after approval.
 
+📚 Read the full workflow instructions: .agents/workflows/create.md
+
 Request: {{args}}
 
-## Your Task (3 steps only)
+## Your Task (4 steps)
 
 ### Step 1: Understand Request
 - What type of app? Who will use it? Core features?
@@ -21,11 +23,20 @@ Write {task-slug}.md in project root with:
 - Task breakdown with agent assignments
 - Verification checklist
 
-### Step 3: Present Plan
-Show the plan summary.
+### Step 3: Review Plan
+📚 Read skill: .agents/skills/plan-review/SKILL.md
+Review the plan using the 8-point checklist. Fix any gaps before presenting.
+
+### Step 4: Present Plan
+Show the plan summary with review score.
+
+## Auto-Save
+Save a copy of the plan to .local_plans/plans/{YYYY-MM-DD}/{NNN}-{slug}.md (ascending counter per day).
 
 ## 🛑 STOP HERE — End with this exact question:
 "Plan created: {task-slug}.md — Do you approve? Reply 'yes' to start building."
+
+🔗 Next: `/w-verify` then `/w-deploy` after building.
 
 DO NOT scaffold the project. DO NOT write any code files.
 Building only happens when the user explicitly approves the plan.

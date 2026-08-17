@@ -12,7 +12,7 @@ Query: {{args}}
    - Git branch and recent commits: !{git log --oneline -5 2>/dev/null || echo "No git repo"}
    - Active plan files: !{dir *.md /b 2>nul || ls *.md 2>/dev/null || echo "None"}
 
-2. **Available Agents** (20 total)
+2. **Available Agents** (22 total)
    List agents from .gemini/agents/ directory
 
 3. **Available Commands**

@@ -24,4 +24,6 @@ If empty, verify the most recent code changes in this session.
 | Change | Status | Evidence |
 |---|---|---|
 | [file/feature] | ✅ Pass / ❌ Fail | [command output] |
+
+🔗 Next: `/w-deploy` if all verified, or `/w-debug` if issues found.
 """

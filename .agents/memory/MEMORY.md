@@ -18,12 +18,16 @@
 - [project] Gemini CLI workflows use `w-` prefix: `/w-brainstorm`, `/w-plan`, etc. → project-conventions.md
 - [project] `w-` = workflow (action trigger). Skills = knowledge (no prefix). Never confuse → project-conventions.md
 - [project] Planning workflows use STOP-only prompts — end with question, no forward references → project-conventions.md
+- [project] plan-review skill: 8-point checklist auto-reviews plans before presenting to user → project-conventions.md
+- [project] All TOML workflows end with `🔗 Next:` suggesting the logical next workflow → project-conventions.md
+- [project] Plans auto-save to `.local_plans/plans/{YYYY-MM-DD}/{NNN}-{slug}.md` (ascending, .gitignored) → project-conventions.md
+- [project] `.local_plans/upstream-improvements/` stores plans for contributing to original Gemini CLI kit → project-conventions.md
 
 ## Reference
 - [reference] Gemini CLI valid tools: read_file, write_file, search_file_content, list_directory, run_shell_command → tech-decisions.md
 - [reference] Plan Mode: Shift+Tab or --approval-mode=plan (native Gemini CLI) → tech-decisions.md
 - [reference] Custom commands: w- prefix, {{args}} placeholder, /w-* prefix → tech-decisions.md
-- [reference] 12 w-* workflows (4 STOP-only + 6 execution + 2 utility), 20 agents, 45 skills → tech-decisions.md
+- [reference] 16 w-* workflows (4 STOP-only + 8 execution + 2 SRE + 2 utility), 22 agents, 46 skills → tech-decisions.md
 - [reference] Token baseline: GEMINI.md ~176, orchestrator ~517, frontend ~1240 → tech-decisions.md
 
 ## Feedback

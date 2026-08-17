@@ -5,33 +5,39 @@ You are in PLANNING MODE. Create an orchestration plan first.
 
 🛑 THIS COMMAND CREATES A PLAN ONLY. Implementation happens after approval.
 
+📚 Read the full workflow instructions: .agents/workflows/orchestrate.md
+
 Task: {{args}}
 
-## Your Task (3 steps only)
+## Your Task (4 steps)
 
 ### Step 1: Analyze Domains
 Identify which domains this task touches (Select MINIMUM 3 agents):
-- Security → @security-auditor
-- Backend/API → @backend-specialist
-- Frontend/UI → @frontend-specialist
-- Database → @database-architect
-- Testing → @test-engineer
-- DevOps → @devops-engineer
+- Security → @security-auditor | Backend/API → @backend-specialist
+- Frontend/UI → @frontend-specialist | Database → @database-architect
+- Testing → @test-engineer | DevOps → @devops-engineer
+- Linux → @linux-infra-sre | OpenShift → @openshift-sre
 
 ### Step 2: Create Orchestration Plan
 Write `{task-slug}.md` in the project root with:
-- Selected agents and their assignments
-- **Phase 2 Execution Plan**:
-  - **Parallel Dispatch**: (Read-only tasks, research, audits, tests)
-  - **Sequential Dispatch**: (Write-only tasks, implementations, fixes)
-- Synthesis and Conflict Resolution steps
-- Verification steps
+- Selected agents and assignments
+- **Phase 2 Execution Plan**: Parallel (read-only) vs Sequential (write) dispatch
+- Synthesis, conflict resolution, and verification steps
 
-### Step 3: Present Plan
-Show agent assignments, highlighting which will run in parallel vs sequentially.
+### Step 3: Review Plan
+📚 Read skill: .agents/skills/plan-review/SKILL.md
+Review the plan using the 8-point checklist. Fix any gaps before presenting.
+
+### Step 4: Present Plan
+Show agent assignments, highlighting parallel vs sequential dispatch, with review score.
+
+## Auto-Save
+Save a copy of the plan to .local_plans/plans/{YYYY-MM-DD}/{NNN}-{slug}.md (ascending counter per day).
 
 ## 🛑 STOP HERE — End with this exact question:
 "Orchestration plan: {task-slug}.md with [N] agents — Do you approve? Reply 'yes' to start."
+
+🔗 Next: `/w-verify` then `/w-deploy` after implementation.
 
 DO NOT invoke agents. DO NOT write code. Planning only.
 Agent invocation only happens after user approves the plan.

@@ -32,4 +32,6 @@ Report format:
 - Fix: [what was changed]
 - Evidence: [command output proving it works]
 - Regressions: [anything else that needs checking]
+
+🔗 Next: `/w-verify` to prove the fix works, or `/w-test` to add regression tests.
 """

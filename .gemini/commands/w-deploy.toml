@@ -25,4 +25,6 @@ Target: {{args}}
 - Never deploy without passing tests
 - Always have a rollback plan
 - Verify after deployment — don't assume success
+
+🔗 Next: `/w-status` to monitor deployment.
 """

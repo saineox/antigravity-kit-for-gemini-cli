@@ -17,4 +17,6 @@ Feature: {{args}}
 - Follow existing conventions (naming, structure, style)
 - Don't break existing features while adding new ones
 - If the enhancement is large (5+ files), create a mini-plan first and ask for approval
+
+🔗 Next: `/w-verify` to confirm the enhancement works.
 """

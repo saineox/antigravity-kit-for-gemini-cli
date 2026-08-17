@@ -8,8 +8,8 @@
 
 AG Kit is a modular system consisting of:
 
-- **20 Specialist Agents** - Role-based AI personas (1 major upgrade in 2026.5.13)
-- **45 Skills** - Domain-specific knowledge modules with conditional loading
+- **22 Specialist Agents** - Role-based AI personas (incl. SRE agents added 2026.8)
+- **46 Skills** - Domain-specific knowledge modules with conditional loading
 - **13 Workflows** - Slash command procedures
 
 ---
@@ -19,8 +19,8 @@ AG Kit is a modular system consisting of:
 ```plaintext
 .agents/
 ├── ARCHITECTURE.md          # This file
-├── agent/                  # 20 Specialist Agents
-├── skills/                  # 45 Skills (with conditional loading)
+├── agent/                  # 22 Specialist Agents
+├── skills/                  # 46 Skills (with conditional loading)
 ├── workflows/               # 13 Slash Commands
 ├── rules/                   # Global Rules
 ├── memory/                  # Persistent Memory (2026.5.13)
@@ -29,7 +29,7 @@ AG Kit is a modular system consisting of:
 
 ---
 
-## 🤖 Agents (20)
+## 🤖 Agents (22)
 
 Specialist AI personas for different domains.
 
@@ -55,10 +55,12 @@ Specialist AI personas for different domains.
 | `qa-automation-engineer` | E2E testing, CI pipelines  | webapp-testing, testing-patterns                         |
 | `code-archaeologist`     | Legacy code, refactoring   | clean-code, code-review-checklist                        |
 | `explorer-agent`         | Codebase analysis          | -                                                        |
+| `linux-infra-sre`        | Linux, KVM, Satellite      | kvm-linux-virtualization, redhat-satellite-lifecycle      |
+| `openshift-sre`          | OpenShift clusters         | openshift-platform, openshift-gitops, openshift-tekton   |
 
 ---
 
-## 🧩 Skills (45)
+## 🧩 Skills (46)
 
 Modular knowledge domains that agents can load on-demand based on task context. Each skill has a `when_to_use` frontmatter field for conditional/intelligent loading.
 
@@ -118,6 +120,7 @@ Modular knowledge domains that agents can load on-demand based on task context. 
 | `architecture`  | System design patterns     |
 | `plan-writing`  | Task planning, breakdown   |
 | `brainstorming` | Socratic questioning       |
+| `plan-review`   | 8-point plan critique & auto-improvement |
 
 ### Mobile
 

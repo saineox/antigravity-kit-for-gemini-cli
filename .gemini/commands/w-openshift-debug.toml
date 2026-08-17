@@ -42,4 +42,6 @@ Show the complete diagnosis report.
 - NEVER execute mutation commands.
 - NEVER assume cluster version or feature availability.
 - NEVER claim root cause at LOW/NONE confidence.
+
+🔗 Next: `/w-verify` to confirm the remediation worked.
 """

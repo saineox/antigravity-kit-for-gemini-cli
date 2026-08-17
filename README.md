@@ -1,11 +1,11 @@
 # 🚀 Antigravity Kit for Gemini CLI
 
-> **Extreme-Performance AI agent framework** — 22 specialist agents, 56 skills, and 14 workflow commands for the [Gemini CLI](https://github.com/google-gemini/gemini-cli). Optimized for 10x speed and parallel orchestration.
+> **Extreme-Performance AI agent framework** — 22 specialist agents, 56 skills, and 16 workflow commands for the [Gemini CLI](https://github.com/google-gemini/gemini-cli). Optimized for 10x speed and parallel orchestration.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Gemini CLI](https://img.shields.io/badge/Gemini%20CLI-v0.53+-brightgreen.svg)](https://github.com/google-gemini/gemini-cli)
-[![Agents](https://img.shields.io/badge/Agents-20-orange.svg)](.gemini/agents/)
-[![Skills](https://img.shields.io/badge/Skills-45-purple.svg)](.gemini/skills/)
+[![Agents](https://img.shields.io/badge/Agents-22-orange.svg)](.gemini/agents/)
+[![Skills](https://img.shields.io/badge/Skills-56-purple.svg)](.gemini/skills/)
 
 ---
 
@@ -43,6 +43,24 @@ This repository is a heavily optimized fork of the original Antigravity Kit. We 
 
 ---
 
+## Workflow Quality & Auto-Review Implementation Progress
+
+| Commit Feature | Changed Assets | Impact on Base Kit |
+|----------------|----------------|---------------------|
+| `feat(skills): add plan-review skill` | `plan-review` skill (`.agents/` + `.gemini/`) | 8-point checklist auto-reviews every plan before presenting to user |
+| `docs(readme): fix badges and counts` | `README.md` badges | Corrected stale 20→22 agents, 45→56 skills, 14→16 commands |
+| `docs(readme): add SRE agents and workflows` | `README.md` tables | Added `linux-infra-sre`, `openshift-sre` agents + SRE workflow section |
+| `docs(readme): update architecture tree` | `README.md` architecture | Updated folder tree to show 16 commands, 22 agents, 56 skills |
+| `docs(gemini-readme): fix counts and add SRE` | `.gemini/README.md` | Fixed 6 stale counts, added SRE workflow section + workflow sequence |
+| `feat(gemini): add decision tree to GEMINI.md` | `.gemini/GEMINI.md` | Added "When to Use" decision tree + SRE workflow listing |
+| `refactor(commands): thin pointer TOMLs` | `w-brainstorm`, `w-plan`, `w-create`, `w-orchestrate` | Converted 4 planning TOMLs to thin pointers → reduced token overhead |
+| `feat(commands): add Next Step chaining` | All 11 non-terminal `w-*.toml` | Every workflow now ends with 🔗 Next suggesting the logical next step |
+| `feat(commands): integrate plan-review + local_plans` | `w-plan`, `w-create`, `w-orchestrate` | Auto-review via plan-review skill + auto-save to `.local_plans/` |
+| `docs(architecture): update counts + add entries` | `.agents/ARCHITECTURE.md` | Added `plan-review` skill, `linux-infra-sre`, `openshift-sre` entries |
+| `docs(memory): record new conventions` | `.agents/memory/MEMORY.md` | Recorded plan-review, workflow chaining, `.local_plans` conventions |
+
+---
+
 ## What is Antigravity Kit?
 
 Antigravity Kit transforms your Gemini CLI into a **multi-agent development powerhouse**. Instead of a single AI assistant, you get a team of 22 specialists — each with domain expertise, isolated tool access, and on-demand knowledge loading.
@@ -53,7 +71,7 @@ Antigravity Kit transforms your Gemini CLI into a **multi-agent development powe
 |---|---|
 | 🤖 **22 specialist Agents** | Frontend, Backend, Security, DevOps, Mobile, Database, and more |
 | 📚 **56 Domain Skills** | Architecture, API design, testing patterns, deployment — loaded on-demand |
-| ⚡ **14 workflow Commands** | `/w-brainstorm`, `/w-plan`, `/w-debug`, `/w-test` and more |
+| ⚡ **16 workflow Commands** | `/w-brainstorm`, `/w-plan`, `/w-debug`, `/w-test` and more |
 | 🛡️ **Plan Gate** | Planning workflows STOP and wait for approval — no runaway code generation |
 | 🧠 **Cross-Session Memory** | Persistent memory system remembers decisions across sessions |
 | 📊 **Parallel Dispatch** | `orchestrator` dispatches read-heavy tasks in parallel for 2-4x speedups |
@@ -123,7 +141,85 @@ All workflows use the `w-` prefix to distinguish them from skills. Type `/w-` an
 | `/w-remember <info>` | Save to persistent memory for cross-session recall |
 | `/w-status` | Show project info, available agents, and active tasks |
 
+### SRE/Infrastructure Workflows
+
+| Command | What It Does |
+|---|---|
+| `/w-linux-debug <problem>` | 5-phase diagnosis for Linux/KVM/Satellite issues |
+| `/w-openshift-debug <problem>` | 5-phase diagnosis for OpenShift clusters |
+
 > 💡 **Why `w-` prefix?** It stands for **workflow**. Skills (loaded by agents automatically) have no prefix. This prevents confusion between "what to trigger" (workflows) and "what agents know" (skills).
+
+### Workflow Sequence — How They Chain Together
+
+Every workflow ends with a **🔗 Next** suggestion, guiding you through the natural development lifecycle. You don't need to memorize the order — each step tells you what comes next.
+
+```
+  ┌─────────────┐     ┌──────────┐     ┌────────────┐     ┌───────────┐     ┌──────────┐
+  │  brainstorm  │ ──→ │   plan   │ ──→ │   create   │ ──→ │  verify   │ ──→ │  deploy  │
+  │  Explore 3+  │     │  Write   │     │  Build it  │     │  Prove it │     │  Ship it │
+  │  options     │     │  plan.md │     │            │     │  works    │     │          │
+  └─────────────┘     └──────────┘     └────────────┘     └───────────┘     └──────────┘
+                                             │                   ▲
+                                             ▼                   │
+                                       ┌────────────┐     ┌───────────┐
+                                       │  enhance   │ ──→ │   test    │
+                                       │  Add to    │     │  Run      │
+                                       │  existing  │     │  tests    │
+                                       └────────────┘     └───────────┘
+
+  Something broke?                    Infrastructure?
+  ┌──────────┐     ┌───────────┐      ┌───────────────┐     ┌───────────┐
+  │  debug   │ ──→ │  verify   │      │ linux-debug   │ ──→ │  verify   │
+  │  Find    │     │  Prove    │      │ openshift-debug│     │  Confirm  │
+  │  root    │     │  fix      │      │ Diagnose SRE  │     │  fix      │
+  │  cause   │     │  works    │      └───────────────┘     └───────────┘
+  └──────────┘     └───────────┘
+```
+
+**Example real-world session:**
+
+```bash
+# 1. Brainstorm approaches for authentication
+/w-brainstorm authentication system
+# → AI presents 3 options → You pick OAuth2
+
+# 2. Create a detailed plan from the chosen direction
+/w-plan oauth2 authentication
+# → AI writes oauth2-auth.md plan → Auto-reviewed by plan-review skill → You approve
+
+# 3. Build the application
+/w-create oauth2 authentication
+# → AI scaffolds the project per plan
+
+# 4. Verify it works
+/w-verify
+# → AI runs tests, builds, checks endpoints
+
+# 5. Ship it
+/w-deploy production
+```
+
+### Next Step Chaining Validation
+
+| TOML | Status | Chain |
+|------|--------|-------|
+| `w-brainstorm` | ✅ | → `/w-plan` |
+| `w-plan` | ✅ | → `/w-create` or `/w-orchestrate` |
+| `w-create` | ✅ | → `/w-verify` then `/w-deploy` |
+| `w-orchestrate` | ✅ | → `/w-verify` then `/w-deploy` |
+| `w-debug` | ✅ | → `/w-verify` or `/w-test` |
+| `w-enhance` | ✅ | → `/w-verify` |
+| `w-verify` | ✅ | → `/w-deploy` or `/w-debug` |
+| `w-test` | ✅ | → `/w-deploy` |
+| `w-deploy` | ✅ | → `/w-status` |
+| `w-linux-debug` | ✅ | → `/w-verify` |
+| `w-openshift-debug` | ✅ | → `/w-verify` |
+| `w-preview` | ⏭️ SKIP | Terminal |
+| `w-remember` | ⏭️ SKIP | Terminal |
+| `w-status` | ⏭️ SKIP | Terminal |
+
+> 📝 **Plans are auto-saved** to `.local_plans/plans/{date}/{NNN}-{slug}.md` for future reference.
 
 ---
 
@@ -143,6 +239,8 @@ Agents are specialists invoked with `@agent-name`. Each has isolated tool access
 | `devops-engineer` | CI/CD & infrastructure | deployment-procedures, server-management |
 | `mobile-developer` | iOS/Android/Flutter | mobile-design |
 | `performance-optimizer` | Profiling & optimization | performance-profiling |
+| `linux-infra-sre` | Linux, KVM, Satellite | kvm-linux-virtualization, redhat-satellite-lifecycle |
+| `openshift-sre` | OpenShift Clusters | openshift-platform, openshift-gitops |
 | ...and 10 more | | See [agents/](.gemini/agents/) |
 
 ---
@@ -153,16 +251,18 @@ Agents are specialists invoked with `@agent-name`. Each has isolated tool access
 your-project/
 └── .gemini/                      ← Copy this folder to any project
     ├── GEMINI.md                  ← Global system prompt (~600 tokens)
-    ├── commands/                  ← 14 workflow Commands (w-*.toml)
+    ├── commands/                  ← 16 workflow Commands (w-*.toml)
     │   ├── w-brainstorm.toml      ← /w-brainstorm (STOP-only)
     │   ├── w-plan.toml            ← /w-plan (STOP-only)
     │   ├── w-debug.toml           ← /w-debug (direct)
+    │   ├── w-linux-debug.toml     ← /w-linux-debug (SRE)
     │   └── ...
     ├── agents/                    ← 22 specialist Agents (@agent)
     │   ├── orchestrator.md
     │   ├── frontend-specialist.md
+    │   ├── linux-infra-sre.md
     │   └── ...
-    └── skills/                    ← 45 Knowledge Skills (on-demand)
+    └── skills/                    ← 56 Knowledge Skills (on-demand)
         ├── frontend-design/
         ├── api-patterns/
         └── ...
@@ -203,6 +303,58 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 4. **Commit**: `git commit -m "feat: description"`
 5. **Push**: `git push origin feature/my-feature`
 6. **Open a Pull Request**
+
+### Merge & PR — Copy-Paste Commands
+
+```bash
+# Stage all changes
+git add -A
+
+# Commit with conventional commit message
+git commit -m "feat(workflows): add plan-review, workflow chaining, and decision tree
+
+- Add plan-review skill (8-point checklist auto-reviewer)
+- Add Next Step chaining to all 11 non-terminal workflows
+- Add workflow decision tree to GEMINI.md
+- Convert 4 planning TOMLs to thin pointers
+- Integrate .local_plans auto-save into plan/create/orchestrate
+- Fix stale counts across README, .gemini/README, ARCHITECTURE, MEMORY
+- Add SRE agents and workflows to all documentation tables"
+
+# Push to remote
+git push origin feat/workflow-quality-and-auto-review
+
+# Create PR via GitHub CLI (optional)
+gh pr create \
+  --title "feat(workflows): add plan-review, workflow chaining, and decision tree" \
+  --body "## What Changed
+
+### New: Plan-Review Skill
+- 8-point checklist auto-reviews plans before presenting to users
+- Scoring rubric: 0-3 critical, 4-5 improvement needed, 6-7 good, 8 excellent
+- Anti-pattern detection (kitchen sink, agent spam, vague verification)
+
+### New: Workflow Sequence Chaining
+- Every workflow now suggests the logical next step via 🔗 Next
+- Natural development lifecycle: brainstorm → plan → create → verify → deploy
+
+### New: Decision Tree in GEMINI.md
+- Users can instantly see which workflow to use for their situation
+
+### Improved: Thin Pointer TOMLs
+- 4 planning TOMLs converted to thin pointers (reference .agents/workflows/*.md)
+- Reduces token overhead per workflow invocation
+
+### Fixed: Documentation Accuracy
+- README badges: 22 agents, 56 skills, 16 commands
+- SRE agents and workflows added to all tables
+- ARCHITECTURE.md, MEMORY.md, .gemini/README.md all synced
+
+### Files Changed
+17 files changed, 135 insertions(+), 64 deletions(-)"
+```
+
+> 💡 **Don't have GitHub CLI?** Just push and open the PR from the GitHub web interface at `https://github.com/saineox/antigravity-kit-for-gemini-cli/pulls`
 
 ### Adding a New Workflow
 

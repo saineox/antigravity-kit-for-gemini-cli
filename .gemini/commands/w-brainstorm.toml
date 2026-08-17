@@ -5,30 +5,29 @@ You are in BRAINSTORM MODE. This is a thinking exercise ONLY.
 
 🛑 THIS COMMAND ENDS WITH A QUESTION TO THE USER. You do NOT proceed further.
 
+📚 Read the full workflow instructions: .agents/workflows/brainstorm.md
+
 Topic: {{args}}
 
-## Your Task (3 steps only)
+## Your Task (3 steps)
 
 ### Step 1: Understand
-- What problem are we solving?
-- Who is the user/audience?
-- What constraints exist (timeline, tech, budget)?
+- What problem are we solving? Who is the user? What constraints exist?
 - Ask 1-2 clarifying questions if the topic is vague.
 
 ### Step 2: Generate Options (minimum 3)
-For each option:
-- Name and brief description
-- ✅ Pros (2-3 benefits)
-- ❌ Cons (1-2 drawbacks)
-- 📊 Effort: Low | Medium | High
+For each: Name, description, ✅ Pros, ❌ Cons, 📊 Effort (Low/Medium/High)
 
 ### Step 3: Compare & Recommend
-- Summary comparison table
-- Clear recommendation with reasoning
+- Summary comparison table + clear recommendation with reasoning
+
+## Quality Check
+Before presenting, verify: Are options genuinely different? Are trade-offs honest? No filler options?
 
 ## 🛑 STOP HERE — End with this exact question:
-"Which direction would you like to explore? If ready, use `/w-plan` to create a detailed plan."
+"Which direction would you like to explore?"
 
-DO NOT create plan files. DO NOT write code. DO NOT proceed beyond Step 3.
-This command is BRAINSTORM ONLY. Planning is a separate command (`/w-plan`).
+🔗 Next: `/w-plan` to create a detailed plan from the chosen direction.
+
+DO NOT create plan files. DO NOT write code. BRAINSTORM ONLY.
 """

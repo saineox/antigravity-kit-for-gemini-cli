@@ -22,4 +22,6 @@ Target: {{args}}
 - Test behavior, not implementation
 - Include edge cases and error paths
 - Use existing test framework in the project (detect from package.json, etc.)
+
+🔗 Next: `/w-deploy` if all tests passing.
 """

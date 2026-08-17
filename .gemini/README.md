@@ -1,6 +1,6 @@
 # Antigravity Kit — Gemini CLI Integration SOP
 
-Welcome to the **Antigravity Kit** optimized specifically for **Gemini CLI**. This folder (`.gemini/`) is designed to be a complete, self-contained, copy-pasteable module that grants any project instant access to **45+ domain-specific skills** and **20 specialized subagents**.
+Welcome to the **Antigravity Kit** optimized specifically for **Gemini CLI**. This folder (`.gemini/`) is designed to be a complete, self-contained, copy-pasteable module that grants any project instant access to **56 domain-specific skills** and **22 specialized subagents**.
 
 ---
 
@@ -40,7 +40,7 @@ gemini --skip-trust -p "/agents list"
 # Verify skills
 gemini --skip-trust -p "/skills list"
 ```
-You should see all **20 Specialist Agents** and **45+ Agent Skills** listed as enabled!
+You should see all **22 Specialist Agents** and **56 Agent Skills** listed as enabled!
 
 ---
 
@@ -157,28 +157,59 @@ Workflow commands use a `w-` prefix (`.gemini/commands/*.toml`). They trigger ac
 ### Planning Workflows (STOP-only — no code until approved)
 | Command | Description |
 |---|---|
-| `/brainstorm <topic>` | Brainstorm 3+ options. Ends with a question — no plan files |
-| `/plan <task>` | Create {task-slug}.md plan file. No code |
-| `/create <app>` | Plan new application. Build only after approval |
-| `/orchestrate <task>` | Plan multi-agent coordination with 3+ agents |
+| `/w-brainstorm <topic>` | Brainstorm 3+ options. Ends with a question — no plan files |
+| `/w-plan <task>` | Create {task-slug}.md plan file. Auto-reviewed by plan-review skill. No code |
+| `/w-create <app>` | Plan new application. Build only after approval |
+| `/w-orchestrate <task>` | Plan multi-agent coordination with 3+ agents |
 
 ### Execution Workflows (Direct action)
 | Command | Description |
 |---|---|
-| `/debug <problem>` | 4-phase systematic debugging with root cause analysis |
-| `/verify [target]` | Verify code changes by executing them |
-| `/test <target>` | Generate and run tests |
-| `/enhance <feature>` | Add or update features in existing app |
-| `/deploy [target]` | Production deployment with pre-flight checks |
-| `/preview [start/stop]` | Start, stop, or check local dev server |
+| `/w-debug <problem>` | 4-phase systematic debugging with root cause analysis |
+| `/w-verify [target]` | Verify code changes by executing them |
+| `/w-test <target>` | Generate and run tests |
+| `/w-enhance <feature>` | Add or update features in existing app |
+| `/w-deploy [target]` | Production deployment with pre-flight checks |
+| `/w-preview [start/stop]` | Start, stop, or check local dev server |
+
+### SRE/Infrastructure Workflows
+| Command | Description |
+|---|---|
+| `/w-linux-debug <problem>` | 5-phase diagnosis for Linux/KVM/Satellite issues |
+| `/w-openshift-debug <problem>` | 5-phase diagnosis for OpenShift clusters |
 
 ### Utility Workflows
 | Command | Description |
 |---|---|
-| `/remember <info>` | Save to persistent memory for cross-session recall |
-| `/status` | Show project info, available agents, commands, active tasks |
+| `/w-remember <info>` | Save to persistent memory for cross-session recall |
+| `/w-status` | Show project info, available agents, commands, active tasks |
 
-> 💡 **Tip:** Workflows = clean names. Skills with `sk-` prefix = knowledge. Run `/commands list` to see all.
+> 💡 **Tip:** All workflows use the `w-` prefix. Skills have no prefix. Run `/commands list` to see all.
+
+### Workflow Sequence — How They Chain Together
+
+Every workflow ends with a **🔗 Next** suggestion, guiding you through the natural development lifecycle:
+
+```
+  brainstorm ──→ plan ──→ create ──→ verify ──→ deploy
+                           │                      ▲
+                           ▼                      │
+                        enhance ──→ test ─────────┘
+
+  debug ──→ verify          linux-debug / openshift-debug ──→ verify
+```
+
+**Example session:**
+
+```bash
+/w-brainstorm authentication system      # Explore 3+ options
+/w-plan oauth2 authentication            # Write plan.md (auto-reviewed)
+/w-create oauth2 authentication          # Build per approved plan
+/w-verify                                # Prove it works
+/w-deploy production                     # Ship it
+```
+
+> 📝 **Plans are auto-saved** to `.local_plans/plans/{date}/{NNN}-{slug}.md` for future reference. The `plan-review` skill auto-reviews every plan using an 8-point checklist before presenting it.
 
 ---
 
@@ -202,27 +233,30 @@ Workflow commands use a `w-` prefix (`.gemini/commands/*.toml`). They trigger ac
 .gemini/
 ├── GEMINI.md       (Global system prompt — loaded at session start)
 ├── README.md       (This SOP document)
-├── commands/    (12 Workflow Commands — /* namespace)
-│   ├── brainstorm.toml   (/brainstorm — STOP-only)
-│   ├── plan.toml         (/plan — STOP-only)
-│   ├── create.toml       (/create — STOP-only)
-│   ├── orchestrate.toml  (/orchestrate — STOP-only)
-│   ├── debug.toml        (/debug — direct)
-│   ├── verify.toml       (/verify — direct)
-│   ├── test.toml         (/test — direct)
-│   ├── enhance.toml      (/enhance — direct)
-│   ├── deploy.toml       (/deploy — direct)
-│   ├── preview.toml      (/preview — direct)
-│   ├── remember.toml     (/remember — utility)
-│   └── status.toml       (/status — utility)
-├── agents/         (20 Specialist Agents — @agent namespace)
+├── commands/    (16 Workflow Commands — /w-* namespace)
+│   ├── w-brainstorm.toml   (/w-brainstorm — STOP-only)
+│   ├── w-plan.toml         (/w-plan — STOP-only)
+│   ├── w-create.toml       (/w-create — STOP-only)
+│   ├── w-orchestrate.toml  (/w-orchestrate — STOP-only)
+│   ├── w-debug.toml        (/w-debug — direct)
+│   ├── w-linux-debug.toml  (/w-linux-debug — SRE)
+│   ├── w-openshift-debug.toml (/w-openshift-debug — SRE)
+│   ├── w-verify.toml       (/w-verify — direct)
+│   ├── w-test.toml         (/w-test — direct)
+│   ├── w-enhance.toml      (/w-enhance — direct)
+│   ├── w-deploy.toml       (/w-deploy — direct)
+│   ├── w-preview.toml      (/w-preview — direct)
+│   ├── w-remember.toml     (/w-remember — utility)
+│   └── w-status.toml       (/w-status — utility)
+├── agents/         (22 Specialist Agents — @agent namespace)
 │   ├── orchestrator.md, project-planner.md, frontend-specialist.md
 │   ├── backend-specialist.md, database-architect.md, security-auditor.md
+│   ├── linux-infra-sre.md, openshift-sre.md
 │   └── ... (14 more specialists)
-└── skills/         (45+ Knowledge Skills — loaded on-demand)
+└── skills/         (56 Knowledge Skills — loaded on-demand)
     ├── coordinator-mode/, app-builder/, frontend-design/
-    ├── sk-plan-writing/, sk-brainstorming/, sk-testing-patterns/
-    └── ... (39+ more skills)
+    ├── plan-review/, plan-writing/, testing-patterns/
+    └── ... (50 more skills)
 ```
 
 ---
@@ -248,6 +282,41 @@ Workflow commands use a `w-` prefix (`.gemini/commands/*.toml`). They trigger ac
 | File | Purpose | Loaded When |
 |---|---|---|
 | `GEMINI.md` | Global rules: routing, gates, commands reference | Every session start |
-| `commands/*.toml` | 12 Workflow commands (STOP-only for planning) | When invoked via `/*` |
-| `agents/*.md` | 20 specialist agent definitions with tool isolation | When invoked via `@agent` |
-| `skills/*/SKILL.md` | 45+ domain knowledge skills (loaded on-demand) | When activated by agents |
+| `commands/w-*.toml` | 16 Workflow commands (STOP-only for planning) | When invoked via `/w-*` |
+| `agents/*.md` | 22 specialist agent definitions with tool isolation | When invoked via `@agent` |
+| `skills/*/SKILL.md` | 56 domain knowledge skills (loaded on-demand) | When activated by agents |
+
+---
+
+## 📊 What Changed (Main → Current Branch)
+
+> Quick comparison so you can see exactly what this branch adds over the original main.
+
+### Counts
+
+| Resource | Main Branch | This Branch | Delta |
+|----------|-------------|-------------|-------|
+| Agents | 20 | 22 | +2 (`linux-infra-sre`, `openshift-sre`) |
+| Skills | 45 | 56 | +11 (SRE skills + `plan-review`) |
+| Workflow Commands | 12 | 16 | +4 (`w-linux-debug`, `w-openshift-debug`, `w-brainstorm` renamed, `w-create` renamed) |
+
+### Workflow Improvements
+
+| Feature | Main Branch | This Branch |
+|---------|-------------|-------------|
+| **Command prefix** | Mixed (`/brainstorm`, `/plan`) | Consistent `w-` prefix (`/w-brainstorm`, `/w-plan`) |
+| **Next Step guidance** | None — user guesses what to do next | Every workflow ends with 🔗 Next suggesting the logical next step |
+| **Plan auto-review** | None — plans presented as-is | `plan-review` skill auto-reviews every plan with 8-point checklist |
+| **Plan auto-save** | None — plans lost after session | Plans saved to `.local_plans/plans/{date}/{NNN}-{slug}.md` |
+| **Decision tree** | None — user must know which workflow exists | `GEMINI.md` has "When to Use" section mapping intent → workflow |
+| **TOML token usage** | Full inline instructions (~1000 tokens each) | Thin pointers referencing `.agents/workflows/*.md` (~500 tokens) |
+
+### New SRE Capabilities
+
+| Feature | Main Branch | This Branch |
+|---------|-------------|-------------|
+| **Linux debugging** | Not available | `/w-linux-debug` — 5-phase KVM/Satellite diagnosis |
+| **OpenShift debugging** | Not available | `/w-openshift-debug` — 5-phase cluster diagnosis |
+| **SRE agents** | Not available | `@linux-infra-sre`, `@openshift-sre` with domain routing |
+| **SRE skills** | Not available | 10 specialized skills (KVM, Satellite, Tekton, ArgoCD, GPU, etc.) |
+
