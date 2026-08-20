@@ -1,4 +1,4 @@
-description = "Save information to persistent memory for cross-session recall."
+description = "Save to persistent memory OR capture kit improvements for future reference."
 
 prompt = """
 ## 🧠 REMEMBER MODE
@@ -7,18 +7,38 @@ Save this: {{args}}
 
 📚 Read skill: .gemini/skills/memory-system/SKILL.md
 
-### Workflow
-1. Identify information type: user | feedback | project | reference
-2. Check if relevant topic file exists in .gemini/skills/memory-system/ or project memory
-3. Append to existing topic file OR create new one
-4. Update memory index
-5. Confirm: "Saved to memory: [summary]"
+### Enhanced Workflow
+1. **CLASSIFY**: Is this a user/project memory OR a skill/kit improvement?
 
-### What to Save
+   **Memory** (preferences, decisions, conventions):
+   → Standard flow: classify type → save to .agents/memory/ → update MEMORY.md index
+
+   **Kit Improvement** (discovered workaround, better pattern, trap, CLI limitation):
+   → Save to: .local_plans/upstream-improvements/{skill-name}-improvements.md
+   → Format: ## {YYYY-MM-DD} — {title}
+   → Include: what skill it improves, what section, proposed change, evidence
+   → Confirm: "Saved improvement idea for [{skill-name}] to upstream-improvements/"
+
+2. **COMPRESS**: Apply Level 1 context compression
+   - Distill insights from verbose session output
+   - Index entries ≤ 150 characters
+   - Strip tool output, keep decisions and outcomes
+
+3. **UPDATE**: Auto-set `updated: {today}` in topic file frontmatter
+
+4. **CONFIRM**: Show what was saved, where, and type (memory vs improvement)
+
+### What to Save (Memory)
 - User preferences (tools, style, conventions)
 - Project decisions (tech stack, architecture choices)
 - Feedback (what worked well, what to avoid)
 - Reference notes (infrastructure, URLs, configs)
+
+### What to Save (Kit Improvement)
+- CLI workarounds discovered during sessions
+- Better patterns for skill/agent design
+- Traps or pitfalls not yet documented
+- Speed optimizations discovered empirically
 
 ### What NOT to Save
 - Secrets, API keys, passwords
