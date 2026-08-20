@@ -1,11 +1,11 @@
 # 🚀 Antigravity Kit for Gemini CLI
 
-> **Extreme-Performance AI agent framework** — 22 specialist agents, 56 skills, and 16 workflow commands for the [Gemini CLI](https://github.com/google-gemini/gemini-cli). Optimized for 10x speed and parallel orchestration.
+> **Extreme-Performance AI agent framework** — 23 specialist agents, 59 skills, and 13 workflow commands for the [Gemini CLI](https://github.com/google-gemini/gemini-cli). Optimized for 10x speed and parallel orchestration.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Gemini CLI](https://img.shields.io/badge/Gemini%20CLI-v0.53+-brightgreen.svg)](https://github.com/google-gemini/gemini-cli)
-[![Agents](https://img.shields.io/badge/Agents-22-orange.svg)](.gemini/agents/)
-[![Skills](https://img.shields.io/badge/Skills-56-purple.svg)](.gemini/skills/)
+[![Agents](https://img.shields.io/badge/Agents-23-orange.svg)](.gemini/agents/)
+[![Skills](https://img.shields.io/badge/Skills-59-purple.svg)](.gemini/skills/)
 
 ---
 
@@ -61,19 +61,34 @@ This repository is a heavily optimized fork of the original Antigravity Kit. We 
 
 ---
 
+## Unify360 & Unified Debug Implementation Progress
+
+| # | Commit Feature | Changed Assets | Before → After |
+|---|----------------|----------------|----------------|
+| 1 | `feat(skills): add unify360-platform` | SKILL.md + 3 Tier 2 references | Skills: 57 → 58; Unify360 knowledge: none → full |
+| 2 | `feat(skills): enhance gemini-cli-dev` | SKILL.md +4 sections | +@ import trap, subagent discovery, Socratic Gate, parallel execution rules |
+| 3 | `feat(agents): add unify360-sre` | New agent file | Agents: 22 → 23; CGI platform coverage: none → full |
+| 4 | `feat(workflows): add w-sre-debug` | New unified TOML | Auto-routing: none → P0-P3 priority domain detection |
+| 5 | `refactor: remove split debug TOMLs` | DELETE `w-linux-debug` + `w-openshift-debug` | Workflows: 15 → 13; DRY violation: fixed |
+| 6 | `feat: enhance w-remember` | TOML updated | Auto-improvement capture → `.local_plans/upstream-improvements/` |
+| 7 | `refactor: expand GEMINI.md + add github-contribution skill` | GEMINI.md + new skill | 154 → 230 words; +Unify360 route, +speed rule, +contribution skill |
+| 8 | `docs: update README` | README.md + badges | Final: 23 agents, 59 skills, 13 workflows |
+
+---
+
 ## What is Antigravity Kit?
 
-Antigravity Kit transforms your Gemini CLI into a **multi-agent development powerhouse**. Instead of a single AI assistant, you get a team of 22 specialists — each with domain expertise, isolated tool access, and on-demand knowledge loading.
+Antigravity Kit transforms your Gemini CLI into a **multi-agent development powerhouse**. Instead of a single AI assistant, you get a team of 23 specialists — each with domain expertise, isolated tool access, and on-demand knowledge loading.
 
 ### Key Features
 
 | Feature | Description |
 |---|---|
-| 🤖 **22 specialist Agents** | Frontend, Backend, Security, DevOps, Mobile, Database, and more |
-| 📚 **56 Domain Skills** | Architecture, API design, testing patterns, deployment — loaded on-demand |
-| ⚡ **16 workflow Commands** | `/w-brainstorm`, `/w-plan`, `/w-debug`, `/w-test` and more |
+| 🤖 **23 specialist Agents** | Frontend, Backend, Security, DevOps, Mobile, Unify360, and more |
+| 📚 **59 Domain Skills** | Architecture, API design, testing patterns, deployment — loaded on-demand |
+| ⚡ **13 workflow Commands** | `/w-brainstorm`, `/w-plan`, `/w-debug`, `/w-sre-debug` and more |
 | 🛡️ **Plan Gate** | Planning workflows STOP and wait for approval — no runaway code generation |
-| 🧠 **Cross-Session Memory** | Persistent memory system remembers decisions across sessions |
+| 🧠 **Cross-Session Memory** | Persistent memory with auto-improvement capture across sessions |
 | 📊 **Parallel Dispatch** | `orchestrator` dispatches read-heavy tasks in parallel for 2-4x speedups |
 
 ---
@@ -138,15 +153,14 @@ All workflows use the `w-` prefix to distinguish them from skills. Type `/w-` an
 
 | Command | What It Does |
 |---|---|
-| `/w-remember <info>` | Save to persistent memory for cross-session recall |
+| `/w-remember <info>` | Save to persistent memory OR capture kit improvement ideas |
 | `/w-status` | Show project info, available agents, and active tasks |
 
 ### SRE/Infrastructure Workflows
 
 | Command | What It Does |
 |---|---|
-| `/w-linux-debug <problem>` | 5-phase diagnosis for Linux/KVM/Satellite issues |
-| `/w-openshift-debug <problem>` | 5-phase diagnosis for OpenShift clusters |
+| `/w-sre-debug <problem>` | Unified 5-phase diagnosis — auto-detects OpenShift, Linux/KVM, or Unify360 domain |
 
 > 💡 **Why `w-` prefix?** It stands for **workflow**. Skills (loaded by agents automatically) have no prefix. This prevents confusion between "what to trigger" (workflows) and "what agents know" (skills).
 
@@ -170,9 +184,9 @@ Every workflow ends with a **🔗 Next** suggestion, guiding you through the nat
 
   Something broke?                    Infrastructure?
   ┌──────────┐     ┌───────────┐      ┌───────────────┐     ┌───────────┐
-  │  debug   │ ──→ │  verify   │      │ linux-debug   │ ──→ │  verify   │
-  │  Find    │     │  Prove    │      │ openshift-debug│     │  Confirm  │
-  │  root    │     │  fix      │      │ Diagnose SRE  │     │  fix      │
+  │  debug   │ ──→ │  verify   │      │  sre-debug    │ ──→ │  verify   │
+  │  Find    │     │  Prove    │      │ Auto-detect:  │     │  Confirm  │
+  │  root    │     │  fix      │      │ OCP/Linux/U360│     │  fix      │
   │  cause   │     │  works    │      └───────────────┘     └───────────┘
   └──────────┘     └───────────┘
 ```
@@ -213,8 +227,7 @@ Every workflow ends with a **🔗 Next** suggestion, guiding you through the nat
 | `w-verify` | ✅ | → `/w-deploy` or `/w-debug` |
 | `w-test` | ✅ | → `/w-deploy` |
 | `w-deploy` | ✅ | → `/w-status` |
-| `w-linux-debug` | ✅ | → `/w-verify` |
-| `w-openshift-debug` | ✅ | → `/w-verify` |
+| `w-sre-debug` | ✅ | → `/w-verify` |
 | `w-preview` | ⏭️ SKIP | Terminal |
 | `w-remember` | ⏭️ SKIP | Terminal |
 | `w-status` | ⏭️ SKIP | Terminal |
@@ -241,6 +254,7 @@ Agents are specialists invoked with `@agent-name`. Each has isolated tool access
 | `performance-optimizer` | Profiling & optimization | performance-profiling |
 | `linux-infra-sre` | Linux, KVM, Satellite | kvm-linux-virtualization, redhat-satellite-lifecycle |
 | `openshift-sre` | OpenShift Clusters | openshift-platform, openshift-gitops |
+| `unify360-sre` | Unify360/AWX/RemoteCMD (CGI) | unify360-platform |
 | ...and 10 more | | See [agents/](.gemini/agents/) |
 
 ---
@@ -250,21 +264,21 @@ Agents are specialists invoked with `@agent-name`. Each has isolated tool access
 ```
 your-project/
 └── .gemini/                      ← Copy this folder to any project
-    ├── GEMINI.md                  ← Global system prompt (~600 tokens)
-    ├── commands/                  ← 16 workflow Commands (w-*.toml)
+    ├── GEMINI.md                  ← Global system prompt (~230 words)
+    ├── commands/                  ← 13 workflow Commands (w-*.toml)
     │   ├── w-brainstorm.toml      ← /w-brainstorm (STOP-only)
     │   ├── w-plan.toml            ← /w-plan (STOP-only)
-    │   ├── w-debug.toml           ← /w-debug (direct)
-    │   ├── w-linux-debug.toml     ← /w-linux-debug (SRE)
+    │   ├── w-debug.toml           ← /w-debug (code debugging)
+    │   ├── w-sre-debug.toml       ← /w-sre-debug (unified infra)
     │   └── ...
-    ├── agents/                    ← 22 specialist Agents (@agent)
+    ├── agents/                    ← 23 specialist Agents (@agent)
     │   ├── orchestrator.md
     │   ├── frontend-specialist.md
-    │   ├── linux-infra-sre.md
+    │   ├── unify360-sre.md
     │   └── ...
-    └── skills/                    ← 56 Knowledge Skills (on-demand)
+    └── skills/                    ← 59 Knowledge Skills (on-demand)
+        ├── unify360-platform/     ← 2-tier: SKILL.md + references/
         ├── frontend-design/
-        ├── api-patterns/
         └── ...
 ```
 
@@ -285,7 +299,7 @@ This repository is built for extreme performance. Below is a comparison of the a
 
 | System Component | Original Architecture | Optimized Architecture | The Impact |
 |------------------|-----------------------|------------------------|------------|
-| **Global Context (`GEMINI.md`)** | ~628 tokens. Bloated with routing and verification rules. | **~176 tokens.** Lean. Rules deferred to specific workflows. | **72% less overhead** on *every single request*. |
+| **Global Context (`GEMINI.md`)** | ~628 tokens. Bloated with routing and verification rules. | **~230 words.** Lean routing + Unify360 + speed rules. | **64% less overhead** on *every single request*. |
 | **Agent Knowledge (Top 5 Heaviest)** | ~1,500 - 2,165 tokens each. Encyclopedic instructions stored inline. | **~350 - 500 tokens each.** Lean identities. Heavy knowledge loaded via Skills *on-demand*. | **60-80% lighter**; much faster initial response times. |
 | **Orchestration Execution** | Sequential execution only. | **Phase 2 Parallel Dispatch** for read-heavy tasks (audits, research). | **2-4x speedup** on complex, multi-agent tasks. |
 
